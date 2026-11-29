@@ -235,6 +235,31 @@
   .js .head h2 .w{display:inline-block;opacity:0;transform:translateY(55%);transition:opacity .7s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--i) * 70ms)}
   .head.in h2 .w{opacity:1;transform:none}
 
+  /* ---------- giant lines + numbers ---------- */
+  .mega{background:var(--navy-2);color:#fff;overflow:hidden;padding-block:90px 100px;margin-top:100px}
+  .mega-lines{font-weight:800;font-size:clamp(70px,15vw,230px);line-height:.95;white-space:nowrap;margin-bottom:60px;pointer-events:none}
+  .ml{will-change:transform}
+  .ml1{color:#fff;transform:translateX(calc(var(--mx,0) * 1px))}
+  .ml2{color:transparent;-webkit-text-stroke:2px var(--gold-l);text-align:left;transform:translateX(calc(var(--mx,0) * -1px))}
+  .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .num{border-top:1px solid rgba(230,200,120,.3);padding-top:22px}
+  .num b{display:flex;align-items:baseline;gap:2px;font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(52px,6.4vw,96px);line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;direction:ltr;justify-content:flex-end}
+  .num b em{font-style:normal;font-size:.6em}
+  .num small{display:block;color:#b9c6d8;font-size:16px;margin-top:10px}
+
+  /* ---------- loading screen ---------- */
+  html.pre-on,html.pre-on body{overflow:hidden}
+  #pre{position:fixed;inset:0;z-index:200;pointer-events:none}
+  #pre svg.pre-mask{position:absolute;inset:0;width:100%;height:100%}
+  .pre-in{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .45s}
+  .pre-logo{width:min(46vw,260px);aspect-ratio:1}
+  .pre-logo svg{width:100%;height:100%;overflow:visible}
+  .pre-count{position:absolute;left:clamp(20px,5vw,70px);bottom:clamp(20px,5vh,60px);font-family:Outfit,sans-serif;font-weight:800;color:#fff;font-size:clamp(64px,10vw,150px);line-height:1;direction:ltr;display:flex;align-items:flex-start}
+  .pre-count span{font-size:.35em;color:var(--gold-l);margin-top:.2em}
+  .pre-word{position:absolute;right:clamp(20px,5vw,70px);bottom:clamp(28px,6vh,74px);color:#cfdbea;font-family:Outfit,sans-serif;font-weight:600;letter-spacing:.3em;font-size:14px}
+  .pre-line{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--gold-grad);transform-origin:right;transform:scaleX(var(--pk,0))}
+  #pre.open .pre-in{opacity:0}
+
   /* ---------- shortcuts ---------- */
   .shortcuts{position:relative;z-index:5;margin-top:-80px}
   .sc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;background:#fff;border-radius:36px;padding:14px;box-shadow:0 24px 60px rgba(16,40,74,.16)}
@@ -374,7 +399,33 @@
   .ch .prod-tag:hover{background:rgba(230,200,120,.22)}
   .ch .prod-tag svg{width:16px;height:16px}
   .ch .ch-img{display:none}
-  .story-end{margin-top:40px;text-align:center}
+  .story{padding-bottom:110px}
+  .story .head{margin-bottom:40px}
+  .reel{position:relative;height:calc(var(--steps) * 110vh)}
+  .reel-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#06121f}
+  #reelCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .reel-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(270deg,rgba(6,18,31,.88) 0%,rgba(6,18,31,.55) 34%,rgba(6,18,31,0) 66%),linear-gradient(0deg,rgba(6,18,31,.85) 0%,rgba(6,18,31,0) 32%)}
+  .reel-steps{position:absolute;inset-inline-start:clamp(20px,6vw,110px);bottom:clamp(110px,17vh,190px);width:min(560px,calc(100% - 40px))}
+  .rs{position:absolute;inset-inline-start:0;bottom:0;width:100%;opacity:0;transform:translateY(40px);transition:opacity .55s var(--ease),transform .8s var(--ease);pointer-events:none}
+  .rs.on{opacity:1;transform:none;pointer-events:auto}
+  .rs-n{display:block;font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(90px,13vw,190px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(230,200,120,.75);margin-bottom:10px;direction:ltr;text-align:start}
+  .rs-tag{display:inline-block;background:rgba(230,200,120,.16);color:var(--gold-l);font-weight:800;font-size:15px;border-radius:999px;padding:5px 14px;margin-bottom:12px}
+  .rs h3{font-size:clamp(32px,4.4vw,62px);line-height:1.15;font-weight:800;margin:0 0 14px;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+  .rs p{color:#d6e0ec;font-size:clamp(17px,1.5vw,20px);line-height:1.8;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+  .rs-heat{color:var(--gold-l);font-family:Outfit,sans-serif;font-size:1.25em}
+  .rs .prod-tag{display:inline-flex;align-items:center;gap:8px;margin-top:18px;background:rgba(230,200,120,.16);color:var(--gold-l);font-weight:800;border-radius:999px;padding:8px 16px;font-size:15px;text-decoration:none}
+  .rs .prod-tag svg{width:16px;height:16px}
+  .reel-bar{position:absolute;inset-inline:clamp(20px,6vw,110px);bottom:clamp(30px,5vh,54px);display:grid;grid-template-columns:repeat(var(--steps),1fr);gap:10px;list-style:none;margin:0;padding:0}
+  .reel-bar li{display:flex;flex-direction:column;gap:8px;color:rgba(255,255,255,.45);font-weight:700;font-size:13.5px;transition:color .4s}
+  .reel-bar li.on,.reel-bar li.done{color:#fff}
+  .reel-bar i{display:block;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;position:relative}
+  .reel-bar i::after{content:"";position:absolute;inset:0;background:var(--gold-grad);transform:scaleX(var(--k,0));transform-origin:right}
+  .reel-hint{position:absolute;left:50%;top:clamp(90px,14vh,130px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;color:#cfdbea;font-size:14px;font-weight:700;background:rgba(6,18,31,.55);border-radius:999px;padding:7px 16px;transition:opacity .5s}
+  .reel-hint span{width:16px;height:24px;border:2px solid currentColor;border-radius:10px;position:relative}
+  .reel-hint span::after{content:"";position:absolute;left:50%;top:4px;width:3px;height:6px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.6s ease-in-out infinite}
+  @keyframes wheel{50%{transform:translateY(7px);opacity:.3}}
+  .reel.moved .reel-hint{opacity:0}
+  .story-end{margin-top:70px;text-align:center}
   .story-end p{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin:0 auto;max-width:30ch;line-height:1.5}
   .story-end p b{color:var(--gold-l)}
   .story-end .btn{margin-top:22px}
@@ -559,9 +610,19 @@
     .sc-grid{grid-template-columns:repeat(3,1fr)}
     .products{grid-template-columns:1fr}
     .eq-grid{grid-template-columns:repeat(2,1fr)}
+    .nums{grid-template-columns:repeat(2,1fr);gap:30px 18px}
     .line-card{grid-template-columns:1fr;padding:32px 22px}
     .prod.feature{grid-row:auto}
-    .story-grid{grid-template-columns:1fr;gap:0}
+    .reel-shade{background:linear-gradient(0deg,rgba(6,18,31,.95) 0%,rgba(6,18,31,.7) 42%,rgba(6,18,31,0) 70%)}
+    .reel-steps{bottom:104px;inset-inline-start:20px}
+    .rs-n{font-size:84px}
+    .rs h3{font-size:30px}
+    .rs p{font-size:16px;line-height:1.7}
+    .reel-bar{inset-inline:20px;bottom:auto;top:84px;gap:6px}
+    .reel-hint{top:auto;bottom:110px}
+    .mega-lines{font-size:19vw}
+    .reel-bar span{display:none}
+    .reel{height:calc(var(--steps) * 95vh)}
     .sv{display:none}
     .ch{min-height:0;opacity:1;padding-block:0 56px}
     .ch .ch-img{display:block;border-radius:40% 40% 30px 30px / 26% 26% 30px 30px;overflow:hidden;aspect-ratio:4/3.6;margin-bottom:22px;position:relative}
@@ -644,6 +705,11 @@
 </style>
 </head>
 <body>
+<div id="pre" aria-hidden="true">
+  <svg class="pre-mask"><defs><mask id="preHole"><rect width="100%" height="100%" fill="#fff"/><path id="preDrop" d="M12 0C13.4 3 24 12.6 24 19.8C24 26.1 18.7 30 12 30C5.3 30 0 26.1 0 19.8C0 12.6 10.6 3 12 0Z" fill="#000" transform="scale(0)"/></mask></defs><rect width="100%" height="100%" fill="#0C1F3A" mask="url(#preHole)"/></svg>
+  <div class="pre-in"><div class="pre-logo" id="preLogo"></div><div class="pre-word">AQUA GOLD</div><div class="pre-count"><b id="preNum">0</b><span>%</span></div><div class="pre-line" id="preLine"></div></div>
+</div>
+<script>document.documentElement.classList.add("pre-on");</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -796,6 +862,21 @@
     </div>
   </section>
 
+  <section class="mega" id="mega" aria-label="أكوا جولد بالأرقام">
+    <div class="mega-lines" aria-hidden="true">
+      <div class="ml ml1">من الصخر</div>
+      <div class="ml ml2">للسبيكة</div>
+    </div>
+    <div class="wrap">
+      <div class="nums">
+        <div class="num" data-reveal><b><span data-count="25">25</span></b><small>كجم شيكارة جينشان</small></div>
+        <div class="num" data-reveal><b><span data-count="8">8</span></b><small>معدات للاستخلاص</small></div>
+        <div class="num" data-reveal><b><span data-count="6">6</span></b><small>خطوات من الخام للسبيكة</small></div>
+        <div class="num" data-reveal><b><span data-count="1064">1064</span><em>°</em></b><small>درجة صهر الدهب</small></div>
+      </div>
+    </div>
+  </section>
+
   <section class="products-sec" id="products">
     <div class="wrap">
       <div class="head" data-reveal>
@@ -848,62 +929,60 @@
         <h2>إزاي الدهب بيطلع من الصخر؟</h2>
         <p>حكاية بسيطة لكل خطوة، ومنتجاتنا داخلة فيها من الأول للآخر.</p>
       </div>
-      <div class="story-grid">
-        <div class="sv" aria-hidden="true">
-          <div class="sv-box" id="svBox">
-            <div class="sv-frame on"><img src="img/mine.webp" alt="" loading="lazy"></div>
-            <div class="sv-frame white"><img src="img/eq-ballmill.webp" alt="" loading="lazy"></div>
-            <div class="sv-frame white"><img src="img/eq-table.webp" alt="" loading="lazy"></div>
-            <div class="sv-frame"><img src="img/leach.webp" alt="" loading="lazy"></div>
-            <div class="sv-frame carbon"><img class="c-bag" src="img/carbon-bag-cut.webp" alt="" loading="lazy"><div class="carbon-art"></div><div class="cap-art">الفحم بيمسك ذرات الدهب</div></div>
-            <div class="sv-frame"><img src="img/gold-bars.webp" alt="" loading="lazy"></div>
-            <span class="sv-tag" id="svTag">الخام</span>
-            <div class="sv-dots" id="svDots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-        </div>
-        <div class="chapters">
-          <article class="ch on" data-tag="الخام">
-            <div class="ch-img"><img src="img/mine.webp" alt="خام فيه عروق دهب في موقع تعدين" loading="lazy"></div>
-            <span class="step-n">1</span>
+    </div>
+    <div class="reel" id="reel" style="--steps:6">
+      <div class="reel-stage">
+        <canvas id="reelCv" aria-hidden="true"></canvas>
+        <div class="reel-shade" aria-hidden="true"></div>
+        <div class="reel-steps">
+          <article class="rs on" data-i="0">
+            <span class="rs-n" aria-hidden="true">01</span>
+            <span class="rs-tag">الخام</span>
             <h3>الدهب مستخبي في الصخر</h3>
-            <p>الدهب بيبقى ذرات صغيرة متفرقة جوه الصخر، وأغلبه مش بيبان بالعين. عشان كده أول خطوة إن عينة من الخام تتحلل في معمل، ونتأكد إن فيه دهب يستاهل الشغل.</p>
+            <p>الدهب بيبقى ذرات صغيرة متفرقة جوه الصخر، وأغلبه مش بيبان بالعين. أول خطوة إن عينة من الخام تتحلل في معمل، ونتأكد إن فيه دهب يستاهل الشغل.</p>
+            
           </article>
-          <article class="ch" data-tag="التكسير والطحن">
-            <div class="ch-img white"><img src="img/eq-ballmill.webp" alt="مطحنة كرات لطحن الخام" loading="lazy"></div>
-            <span class="step-n">2</span>
+          <article class="rs" data-i="1">
+            <span class="rs-n" aria-hidden="true">02</span>
+            <span class="rs-tag">التكسير والطحن</span>
             <h3>نكسّر الخام ونطحنه</h3>
-            <p>الكسارة بتكسّر الحجر لقطع صغيرة، والمطحنة بتطحنه لحد ما يبقى بودرة ناعمة زي الدقيق. كده ذرات الدهب اللي كانت محبوسة جوه الحجر بتتحرر.</p>
+            <p>الكسارة بتكسّر الحجر لقطع صغيرة، والمطحنة بتطحنه لحد ما يبقى بودرة ناعمة زي الدقيق، فذرات الدهب المحبوسة بتتحرر.</p>
             <a class="prod-tag" href="#equipment"><svg><use href="#i-bars"/></svg>الكسارات والمطاحن</a>
           </article>
-          <article class="ch" data-tag="الفصل بالجاذبية">
-            <div class="ch-img white"><img src="img/eq-table.webp" alt="طاولة فصل هزازة" loading="lazy"></div>
-            <span class="step-n">3</span>
+          <article class="rs" data-i="2">
+            <span class="rs-n" aria-hidden="true">03</span>
+            <span class="rs-tag">الفصل بالجاذبية</span>
             <h3>الدهب التقيل بيتفصل لوحده</h3>
-            <p>الدهب أتقل بكتير من الرمل. البودرة بتعدّي مع الميه على طاولة الهز وجهاز الطرد المركزي، فالدهب التقيل بيقعد تحت والرمل الخفيف بيمشي مع الميه.</p>
+            <p>الدهب أتقل بكتير من الرمل. البودرة بتعدّي مع الميه على طاولة الهز والطرد المركزي، فالدهب بيقعد تحت والرمل بيمشي مع الميه.</p>
             <a class="prod-tag" href="#equipment"><svg><use href="#i-bars"/></svg>طاولات الفصل والطرد المركزي</a>
           </article>
-          <article class="ch" data-tag="جينشان">
-            <div class="ch-img"><img src="img/leach.webp" alt="رش محلول جينشان على كومة الخام في موقع استخلاص" loading="lazy"></div>
-            <span class="step-n">4</span>
+          <article class="rs" data-i="3">
+            <span class="rs-n" aria-hidden="true">04</span>
+            <span class="rs-tag">جينشان</span>
             <h3>جينشان بيدوّب الدهب الناعم</h3>
-            <p>الدهب الناعم جدًا مش بيتمسك بالجاذبية. هنا بييجي دور محلول جينشان: بيترش على كومة الخام، أو بيتقلّب معاه في خزانات الخلط، فيدوّب ذرات الدهب ويشيلها معاه.</p>
+            <p>الدهب الناعم جدًا مش بيتمسك بالجاذبية. محلول جينشان بيترش على كومة الخام أو بيتقلّب معاه في خزانات الخلط، فيدوّب ذرات الدهب ويشيلها معاه.</p>
             <a class="prod-tag" href="#jinchan"><svg viewBox="0 0 24 30"><use href="#i-dropc"/></svg>جينشان JIN CHAN</a>
           </article>
-          <article class="ch" data-tag="الفحم النشط">
-            <div class="ch-img"><div class="sv-frame carbon"><img class="c-bag" src="img/carbon-bag-cut.webp" alt="شيكارة الفحم النشط" loading="lazy"><div class="carbon-art"></div></div></div>
-            <span class="step-n">5</span>
+          <article class="rs" data-i="4">
+            <span class="rs-n" aria-hidden="true">05</span>
+            <span class="rs-tag">الفحم النشط</span>
             <h3>الفحم النشط بيمسك الدهب</h3>
             <p>المحلول اللي فيه الدهب بيعدّي على الفحم النشط. الفحم بيمسك ذرات الدهب ويسيب الباقي يعدّي.</p>
             <a class="prod-tag" href="#products"><svg><use href="#i-carbon"/></svg>الفحم النشط</a>
           </article>
-          <article class="ch gold" data-tag="الصهر والسبيكة">
-            <div class="ch-img"><img src="img/gold-bars.webp" alt="سبايك دهب" loading="lazy"></div>
-            <span class="step-n">6</span>
+          <article class="rs" data-i="5">
+            <span class="rs-n" aria-hidden="true">06</span>
+            <span class="rs-tag">الصهر والسبيكة</span>
             <h3>الصهر: الدهب بيبقى سبيكة</h3>
-            <p>الدهب بيتفصل من الفحم، وبعدين بيتصهر في بوتقة على حرارة فوق 1064 درجة مع البوراكس. الشوائب بتطفو وتتشال، ويفضل الدهب الصافي سبيكة.</p>
+            <p>الدهب بيتفصل من الفحم، وبعدين بيتصهر في بوتقة على حرارة فوق <b class="rs-heat"><span data-heat>1064</span>°</b> مع البوراكس. الشوائب بتطفو وتتشال، ويفضل الدهب الصافي سبيكة.</p>
+            
           </article>
         </div>
+        <ol class="reel-bar" id="reelBar" aria-hidden="true"><li class="on"><i></i><span>الخام</span></li><li><i></i><span>التكسير والطحن</span></li><li><i></i><span>الفصل بالجاذبية</span></li><li><i></i><span>جينشان</span></li><li><i></i><span>الفحم النشط</span></li><li><i></i><span>الصهر والسبيكة</span></li></ol>
+        <div class="reel-hint" aria-hidden="true"><span></span>انزل عشان تكمّل الحكاية</div>
       </div>
+    </div>
+    <div class="wrap">
       <div class="story-end" data-reveal>
         <p>كل خطوة بتعتمد على اللي قبلها. ولو المادة مغشوشة، <b>الدهب يفضل في الصخر</b>.</p>
         <p class="story-note"><svg><use href="#i-alert"/></svg>ابعد عن الزئبق: أبخرته سامة جدًا وممنوع في أغلب الدول. والتنقيب في مصر محتاج تراخيص رسمية من الجهات المختصة.</p>
@@ -1156,6 +1235,16 @@ const PRODUCTS = [
     more: "#equipment", moreTxt: "شوف كل المعدات"
   }
 ];
+// scroll story: still picture + (optional) frames folder of each clip
+const REEL = [
+  { img: "img/story/s1.webp", dir: "img/story/c1", n: 32 },
+  { img: "img/story/s2.webp", dir: "img/story/c2", n: 32 },
+  { img: "img/story/s3.webp", dir: "img/story/c3", n: 32 },
+  { img: "img/story/s4.webp", dir: "img/story/c4", n: 32 },
+  { img: "img/story/s5.webp", dir: "img/story/c5", n: 29 },
+  { img: "img/story/s6.webp", dir: "img/story/c6", n: 32 }
+];
+
 const EQUIPMENT = [
   { name: "كسارة فكية", en: "JAW CRUSHER", img: "img/eq-jaw-2.webp", step: "التكسير",
     desc: "أول مرحلة: بتكسر الحجر الكبير لقطع صغيرة.", specs: ["200×300", "250×400", "300×500"] },
@@ -1312,6 +1401,56 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   document.querySelectorAll("main > section, main > div, footer").forEach(el => io2.observe(el));
 })();
 
+/* ===== story reel: scroll plays the clips frame by frame ===== */
+(() => {
+  const reel = document.getElementById("reel"); if (!reel) return;
+  const cv = document.getElementById("reelCv"), ctx = cv.getContext("2d");
+  const steps = [...reel.querySelectorAll(".rs")], bars = [...reel.querySelectorAll(".reel-bar li")];
+  const SC = REEL.map(r => ({ ...r, still: null, fr: [] }));
+  const N = SC.length; let started = false, cur = -1, need = true, heatDone = false;
+  const load = src => new Promise(res => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+  const start = async () => {
+    if (started) return; started = true;
+    for (const s of SC) { s.still = await load(s.img); need = true; }
+    for (const s of SC) for (let i = 0; i < s.n; i++) { s.fr[i] = await load(`${s.dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; }
+    need = true;
+  };
+  new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); }, { rootMargin: "150% 0px" }).observe(reel);
+  const pick = (s, t) => { if (s.n) { let i = Math.round(t * (s.n - 1)); for (let d = 0; d < s.n; d++) { if (s.fr[i - d]) return s.fr[i - d]; if (s.fr[i + d]) return s.fr[i + d]; } } return s.still; };
+  const cover = (im, a, z) => {
+    if (!im) return; const W = cv.width, H = cv.height, r = Math.max(W / im.width, H / im.height) * z, w = im.width * r, h = im.height * r;
+    ctx.globalAlpha = a; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.globalAlpha = 1;
+  };
+  const size = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); need = true; };
+  let P = 0;
+  const draw = () => {
+    if (need) {
+      need = false;
+      const x = P * N, i = Math.min(N - 1, Math.floor(x)), t = Math.min(1, x - i), s = SC[i];
+      ctx.fillStyle = "#06121f"; ctx.fillRect(0, 0, cv.width, cv.height);
+      cover(pick(s, Math.min(1, t / .88)), 1, 1.02 + t * .08);
+      if (t > .82 && i < N - 1) cover(pick(SC[i + 1], 0), (t - .82) / .18, 1.02);
+      if (i !== cur) { cur = i; steps.forEach((el, k) => el.classList.toggle("on", k === i)); if (i === N - 1 && !heatDone) { heatDone = true; heat(); } }
+      bars.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); b.querySelector("i").style.setProperty("--k", k < i ? 1 : k === i ? t : 0); });
+      reel.classList.toggle("moved", P > .02);
+    }
+    requestAnimationFrame(draw);
+  };
+  const heat = () => { const el = reel.querySelector("[data-heat]"); if (!el || calm) return; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(1064 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  const onS = () => { const r = reel.getBoundingClientRect(), total = r.height - innerHeight; const np = Math.max(0, Math.min(1, -r.top / Math.max(1, total))); if (np !== P) { P = np; need = true; } };
+  addEventListener("scroll", onS, { passive: true });
+  let lw = 0; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; size(); } onS(); });
+  lw = innerWidth; size(); onS(); requestAnimationFrame(draw);
+})();
+
+/* giant lines slide with the scroll */
+(() => {
+  const m = document.getElementById("mega"); if (!m || calm) return;
+  const lines = m.querySelector(".mega-lines");
+  const f = () => { const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = (innerHeight - r.top) / (innerHeight + r.height); lines.style.setProperty("--mx", ((k - .5) * innerWidth * .35).toFixed(1)); };
+  addEventListener("scroll", f, { passive: true }); f();
+})();
+
 document.querySelectorAll("[data-wa]").forEach(a => { a.href = wa(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
 document.querySelectorAll("[data-tel]").forEach(a => { a.href = "tel:+" + PHONE; });
 
@@ -1324,8 +1463,52 @@ document.querySelectorAll(".carbon-art").forEach(box => {
 
 /* hero load */
 const goLoaded = () => document.documentElement.classList.add("loaded");
-setTimeout(goLoaded, 1200);
-(document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]) : Promise.resolve()).then(goLoaded);
+const PRE = document.getElementById("pre");
+if (!PRE) setTimeout(goLoaded, 1200);
+if (!PRE) (document.fonts ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 600))]) : Promise.resolve()).then(goLoaded);
+
+/* ===== loading screen: logo assembles, 0 -> 100, then the drop opens onto the site ===== */
+(() => {
+  if (!PRE) return;
+  const root = document.documentElement, end = () => { PRE.remove(); root.classList.remove("pre-on"); };
+  let seen = false; try { seen = sessionStorage.getItem("agPre") === "1"; sessionStorage.setItem("agPre", "1"); } catch (e) {}
+  if (calm) { goLoaded(); end(); return; }
+  const src = document.querySelector(".badge-logo svg");
+  if (src) { const c = src.cloneNode(true); c.querySelector("defs")?.remove(); document.getElementById("preLogo").appendChild(c);
+    const g = c.querySelector("g[id$='Icon_v3']") || c.querySelector("g");
+    [...g.children].forEach((el, i) => {
+      const aq = el.classList.contains("aq"), sp = el.classList.contains("spark");
+      el.animate(aq ? [{ transform: "translateY(-260px)", opacity: 0 }, { transform: "none", opacity: 1 }]
+        : sp ? [{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.4)", opacity: 1, offset: .7 }, { transform: "scale(1)", opacity: 1 }]
+        : [{ transform: "translate(260px,120px)", opacity: 0 }, { transform: "none", opacity: 1 }],
+        { duration: seen ? 350 : 750, delay: (seen ? 0 : 120) + i * (seen ? 30 : 110), easing: "cubic-bezier(.2,.8,.2,1.1)", fill: "both" });
+    });
+  }
+  const num = document.getElementById("preNum"), line = document.getElementById("preLine"), drop = document.getElementById("preDrop");
+  const imgs = [...document.images].filter(i => i.loading !== "lazy");
+  const minT = seen ? 450 : 1900, maxT = 5000, t0 = performance.now();
+  let shown = 0, done = false;
+  const real = () => { const ok = imgs.filter(i => i.complete).length / Math.max(1, imgs.length); const f = document.fonts && document.fonts.status === "loaded" ? 1 : 0; return (ok * .8 + f * .2); };
+  const tick = t => {
+    const el = t - t0, byTime = Math.min(1, el / minT), target = el > maxT ? 1 : Math.min(byTime, real() < .999 ? Math.max(real(), byTime * .9) : 1);
+    shown += (target - shown) * .18; if (target >= 1 && shown > .995) shown = 1;
+    num.textContent = Math.round(shown * 100); line.style.setProperty("--pk", shown);
+    if (shown >= 1 && !done) { done = true; setTimeout(open, seen ? 80 : 260); return; }
+    requestAnimationFrame(tick);
+  };
+  const open = () => {
+    PRE.classList.add("open"); goLoaded();
+    const W = innerWidth, H = innerHeight, big = Math.hypot(W, H) / 24 * 2.4, d = seen ? 650 : 1150, s0 = performance.now();
+    const step = t => {
+      const k = Math.min(1, (t - s0) / d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, sc = .2 + e * big;
+      drop.setAttribute("transform", `translate(${W / 2 - 12 * sc} ${H / 2 - 17 * sc}) scale(${sc})`);
+      if (k < 1) requestAnimationFrame(step); else end();
+    };
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(tick);
+  setTimeout(() => { if (!done) { done = true; open(); } }, maxT + 1500);
+})();
 
 /* mobile menu */
 const burger = document.getElementById("burger"), sheet = document.getElementById("sheet");
@@ -1342,17 +1525,6 @@ document.querySelectorAll("[data-reveal]").forEach(el => {
   io.observe(el);
 });
 
-/* story: the sticky picture follows the chapter in view */
-const chs = [...document.querySelectorAll(".ch")], frames = [...document.querySelectorAll("#svBox .sv-frame")], dots = [...document.querySelectorAll("#svDots i")], svTag = document.getElementById("svTag");
-let curCh = 0;
-const setCh = i => {
-  if (i === curCh) return; curCh = i;
-  chs.forEach((c, k) => c.classList.toggle("on", k === i));
-  frames.forEach((f, k) => f.classList.toggle("on", k === i));
-  dots.forEach((d, k) => d.classList.toggle("on", k === i));
-  svTag.textContent = chs[i].dataset.tag;
-};
-
 /* scroll: header, active nav link, story, parallax, floating buttons */
 const hdr = document.getElementById("hdr"), totop = document.getElementById("totop"), mbar = document.getElementById("mbar");
 const navLinks = [...document.querySelectorAll(".links a")];
@@ -1365,7 +1537,6 @@ const onScroll = () => {
   mbar.classList.toggle("show", y > vh * .6);
   let cur = -1; secs.forEach((s, i) => { if (!s) return; const r = s.getBoundingClientRect(); if (r.top < vh * .4 && r.bottom > vh * .4) cur = i; });
   navLinks.forEach((a, i) => a.classList.toggle("cur", i === cur));
-  if (innerWidth > 980) { let best = 0; chs.forEach((c, i) => { if (c.getBoundingClientRect().top < vh * .55) best = i; }); setCh(best); }
   if (!calm) pars.forEach((img, i) => {
     const r = img.parentElement.getBoundingClientRect();
     const k = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh));
