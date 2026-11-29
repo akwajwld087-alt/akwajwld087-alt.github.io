@@ -247,29 +247,39 @@
   .num b em{font-style:normal;font-size:.6em}
   .num small{display:block;color:#b9c6d8;font-size:16px;margin-top:10px}
 
-  /* ---------- opening scene ---------- */
-  .intro{position:relative;height:190vh;background:#0a0a0b;padding:0}
-  .intro-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a0a0b;--p:0}
-  .in-rock{position:absolute;inset:0;transform-origin:50% 61%;transform:scale(var(--z,1));will-change:transform}
-  .in-rock img{width:100%;height:100%;object-fit:cover;object-position:50% 60%;filter:brightness(var(--b,.35)) saturate(var(--sat,.6));display:block}
-  .in-glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(40% 30% at 50% 61%,rgba(255,206,100,.55),rgba(255,180,60,.15) 45%,transparent 70%);opacity:var(--g,0);mix-blend-mode:screen}
-  .in-sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-  .in-drop{position:absolute;left:50%;top:0;width:clamp(70px,9vw,120px);aspect-ratio:24/30;margin-left:calc(clamp(70px,9vw,120px) / -2);transform:translateY(var(--dy,-30vh)) scale(var(--dsx,1),var(--dsy,1));opacity:var(--do,1);filter:drop-shadow(0 20px 40px rgba(49,150,223,.55))}
-  .in-drop svg{width:100%;height:100%;display:block}
-  .in-ring{position:absolute;left:50%;top:61%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:3px solid rgba(255,214,120,.9);transform:scale(var(--rs,0));opacity:var(--ro,0);pointer-events:none}
-  .in-t{position:absolute;inset-inline:0;top:clamp(90px,14vh,150px);text-align:center;margin:0;color:#fff;pointer-events:none}
-  .in-t1{font-weight:800;font-size:clamp(46px,8.4vw,128px);line-height:1.02;opacity:var(--t1,1);transform:translateY(calc((1 - var(--t1,1)) * -40px))}
-  .in-t1 span{display:block}
-  .in-t1 span+span{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .in-t2{opacity:var(--t2,0);transform:translateY(calc((1 - var(--t2,0)) * 40px))}
-  .in-t2 b{display:block;font-weight:800;font-size:clamp(50px,9vw,140px);line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .in-t2 small{display:block;margin-top:14px;font-size:clamp(15px,1.6vw,20px);color:#e9dfc6;font-weight:700}
-  .in-flash{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 61%,#fff6dc,#f3d58e 35%,#10284A 100%);opacity:var(--f,0)}
-  .in-flash::after{content:"";position:absolute;inset:0;background:#0C1F3A;opacity:var(--n,0)}
-  .in-drop{z-index:3}
-  .in-hint{position:absolute;left:50%;bottom:clamp(24px,5vh,46px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#d9cfb8;font-size:13px;font-weight:700;opacity:calc(1 - var(--p) * 8)}
-  .in-hint span{width:18px;height:28px;border:2px solid currentColor;border-radius:10px;position:relative}
-  .in-hint span::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.6s ease-in-out infinite}
+  /* header over the light journey */
+  header.on-light:not(.solid){background:rgba(12,31,58,.92)}
+
+  /* ---------- top journey (scroll plays the videos) ---------- */
+  .journey{position:relative;height:calc(var(--segs) * 75vh + 60vh);background:#e9e7e3;padding:0}
+  .jy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9e7e3;color:var(--navy)}
+  #jyCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .jy-copy{position:absolute;inset-inline-start:clamp(20px,6vw,110px);top:calc(var(--hdr) + clamp(30px,8vh,90px));width:min(520px,calc(100% - 40px))}
+  .jy-seg{position:absolute;inset-inline-start:0;top:0;width:100%;pointer-events:none}
+  .jy-seg>*{opacity:0;transform:translateY(60px);transition:opacity .5s var(--ease),transform .8s var(--ease)}
+  .jy-seg.on>*{opacity:1;transform:none;pointer-events:auto}
+  .jy-seg.on>*:nth-child(2){transition-delay:.06s}.jy-seg.on>*:nth-child(3){transition-delay:.12s}.jy-seg.on>*:nth-child(4){transition-delay:.18s}.jy-seg.on>*:nth-child(5){transition-delay:.24s}
+  .jy-en{display:block;font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(14px,1.3vw,17px);letter-spacing:.32em;color:var(--gold-d);margin-bottom:6px;direction:ltr;text-align:right}
+  .jy-t{margin:0;white-space:nowrap;font-weight:800;font-size:clamp(64px,10.5vw,170px);line-height:.95;letter-spacing:-.01em;color:var(--navy-2)}
+  .jy-sub{margin:16px 0 0;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:#3d4b5f;max-width:34ch;line-height:1.7}
+  .jy-brand img{width:64px;height:64px;margin-bottom:14px;filter:drop-shadow(0 8px 18px rgba(16,40,74,.25))}
+  .jy-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--aqua);font-weight:800;text-decoration:none;font-size:16px}
+  .jy-link svg{width:18px;height:18px}
+  .jy-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .jy-count{position:absolute;inset-inline-end:clamp(20px,5vw,80px);bottom:clamp(70px,11vh,110px);font-family:Outfit,sans-serif;font-weight:800;color:var(--navy-2);direction:ltr;display:flex;align-items:baseline;gap:4px}
+  .jy-count b{font-size:clamp(40px,5vw,72px);line-height:1}
+  .jy-count span{font-size:18px;color:#7d8896}
+  .jy-steps{position:absolute;inset-inline:clamp(20px,6vw,110px);bottom:clamp(24px,5vh,48px);display:grid;grid-template-columns:repeat(var(--segs),1fr);gap:10px;list-style:none;margin:0;padding:0}
+  .jy-steps li{border-top:3px solid rgba(16,40,74,.14);padding-top:8px;display:flex;gap:8px;align-items:baseline;color:#8a94a2;font-weight:800;font-size:14px;transition:color .4s,border-color .4s}
+  .jy-steps li b{font-family:Outfit,sans-serif;font-size:12px}
+  .jy-steps li.on{color:var(--navy-2);border-color:var(--gold)}
+  .jy-steps li.done{color:#5d6878;border-color:rgba(200,155,78,.55)}
+  .jy-hint{position:absolute;left:50%;bottom:clamp(80px,12vh,110px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#5d6878;font-size:13px;font-weight:800;transition:opacity .4s}
+  .jy-hint span{width:18px;height:28px;border:2px solid currentColor;border-radius:10px;position:relative}
+  .jy-hint span::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.6s ease-in-out infinite}
+  .journey.moved .jy-hint{opacity:0}
+  .jy-fade{position:absolute;inset:0;background:#0C1F3A;opacity:var(--jf,0);pointer-events:none}
+  @keyframes wheel{50%{transform:translateY(7px);opacity:.3}}
 
   /* ---------- loading screen ---------- */
   html.pre-on,html.pre-on body{overflow:hidden}
@@ -635,7 +645,16 @@
     .products{grid-template-columns:1fr}
     .eq-grid{grid-template-columns:repeat(2,1fr)}
     .nums{grid-template-columns:repeat(2,1fr);gap:30px 18px}
-    .intro{height:170vh}
+    .journey{height:calc(var(--segs) * 65vh + 50vh)}
+    .jy-copy{top:calc(var(--hdr) + 22px)}
+    .jy-t{font-size:clamp(58px,17vw,92px)}
+    .jy-sub{font-size:16px;margin-top:10px}
+    .jy-count{bottom:86px}
+    .jy-count b{font-size:34px}
+    .jy-steps{gap:5px;bottom:24px}
+    .jy-steps li span{display:none}
+    .jy-steps li{justify-content:center}
+    .jy-hint{bottom:150px}
     .line-card{grid-template-columns:1fr;padding:32px 22px}
     .prod.feature{grid-row:auto}
     .reel-shade{background:linear-gradient(0deg,rgba(6,18,31,.95) 0%,rgba(6,18,31,.7) 42%,rgba(6,18,31,0) 70%)}
@@ -724,7 +743,7 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     .js [data-reveal],.js .hero *:not(.cv-card),.js .head h2 .w{opacity:1!important;transform:none!important}
-    .intro{height:auto}.intro-stage{position:relative}.in-drop,.in-ring,.in-sparks,.in-hint,.in-t2,.in-flash{display:none}
+    .jy-seg>*{transition:none}
     .rot>span:not(.on){display:none}
     .drop-outline path{stroke-dashoffset:0!important}
   }
@@ -776,7 +795,7 @@
     </a>
     <nav class="links" aria-label="أقسام الموقع">
       <a href="#products">المنتجات</a>
-      <a href="#story">حكاية الدهب</a>
+      <a href="#journey">حكاية الدهب</a>
       <a href="#trust">الأصلي</a>
       <a href="#about">من نحن</a>
       <a href="#faq">الأسئلة</a>
@@ -798,7 +817,7 @@
 
 <nav class="sheet" id="sheet" aria-label="القايمة">
   <a class="it" href="#products"><svg><use href="#i-bag"/></svg>المنتجات</a>
-  <a class="it" href="#story"><svg><use href="#i-book"/></svg>حكاية الدهب</a>
+  <a class="it" href="#journey"><svg><use href="#i-book"/></svg>حكاية الدهب</a>
   <a class="it" href="#trust"><svg><use href="#i-shield"/></svg>إزاي تتأكد إنه أصلي</a>
   <a class="it" href="#jinchan"><svg><use href="#i-tag"/></svg>مواصفات جينشان</a>
   <a class="it" href="#about"><svg><use href="#i-users"/></svg>من نحن</a>
@@ -810,19 +829,60 @@
 </nav>
 
 <main id="top">
-  <section class="intro" id="intro" aria-label="أكوا جولد: من الصخر للدهب">
-    <div class="intro-stage">
-      <div class="in-rock"><img src="img/ore.webp" alt="صخرة خام فيها عروق دهب" width="896" height="1120" fetchpriority="high"></div>
-      <div class="in-glow" aria-hidden="true"></div>
-      <canvas class="in-sparks" id="inSparks" aria-hidden="true"></canvas>
-      <div class="in-drop" aria-hidden="true"></div>
-      <div class="in-ring" aria-hidden="true"></div>
-      <h1 class="in-t in-t1"><span>الدهب مستخبي</span><span>في الصخر</span></h1>
-      <div class="in-t in-t2"><b>وإحنا بنطلّعه</b><small>جينشان الأصلي • الفحم النشط • معدات الاستخلاص</small></div>
-      <div class="in-flash" aria-hidden="true"></div>
-      <div class="in-hint" aria-hidden="true"><span></span>انزل</div>
+  <section class="journey" id="journey" style="--segs:7" aria-label="رحلة الدهب مع أكوا جولد">
+    <div class="jy-stage">
+      <canvas id="jyCv" aria-hidden="true"></canvas>
+      <div class="jy-copy">
+        <div class="jy-seg on" data-i="0">
+          <span class="jy-en" aria-hidden="true">AQUA GOLD</span>
+          <h1 class="jy-t">أكوا جولد</h1>
+          <p class="jy-sub">خامات ومعدات استخلاص الدهب، من أسوان</p>
+          
+        </div>
+        <div class="jy-seg" data-i="1">
+          <span class="jy-en" aria-hidden="true">CRUSHING</span>
+          <h2 class="jy-t">تكسير</h2>
+          <p class="jy-sub">كسارات فكية بمقاسات <bdi dir="ltr">200×300 · 250×400 · 300×500</bdi></p>
+          <a class="jy-link" href="#equipment">اعرف أكتر<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="jy-seg" data-i="2">
+          <span class="jy-en" aria-hidden="true">GRINDING</span>
+          <h2 class="jy-t">طحن</h2>
+          <p class="jy-sub">مطحنة كرات <bdi dir="ltr">900×1800</bdi> بتحوّل الخام لبودرة ناعمة</p>
+          <a class="jy-link" href="#equipment">اعرف أكتر<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="jy-seg" data-i="3">
+          <span class="jy-en" aria-hidden="true">SEPARATION</span>
+          <h2 class="jy-t">فصل</h2>
+          <p class="jy-sub">طاولة هز وجهاز طرد مركزي يفصلوا الدهب التقيل</p>
+          <a class="jy-link" href="#equipment">اعرف أكتر<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="jy-seg" data-i="4">
+          <span class="jy-en" aria-hidden="true">LEACHING</span>
+          <h2 class="jy-t">إذابة</h2>
+          <p class="jy-sub">جينشان الأصلي في خزانات الخلط بيدوّب الدهب الناعم</p>
+          <a class="jy-link" href="#jinchan">اعرف أكتر<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="jy-seg" data-i="5">
+          <span class="jy-en" aria-hidden="true">CARBON</span>
+          <h2 class="jy-t">امتصاص</h2>
+          <p class="jy-sub">فحم نشط من قشر جوز الهند بيمسك الدهب من المحلول</p>
+          <a class="jy-link" href="#products">اعرف أكتر<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <div class="jy-seg" data-i="6">
+          <span class="jy-en" aria-hidden="true">GOLD</span>
+          <h2 class="jy-t">سبيكة</h2>
+          <p class="jy-sub">وفي الآخر: دهب صافي. كل اللي محتاجه للرحلة دي عندنا</p>
+          <div class="jy-ctas"><a class="btn btn-gold" data-wa="السلام عليكم، عايز عرض سعر" href="#contact"><svg><use href="#i-wa"/></svg>اطلب عرض سعر</a><a class="btn btn-navy" href="#products">شوف المنتجات</a></div>
+        </div>
+      </div>
+      <div class="jy-count" aria-hidden="true"><b id="jyNum">01</b><span>/07</span></div>
+      <ol class="jy-steps" id="jySteps" aria-hidden="true"><li class="on"><b>01</b><span>أكوا جولد</span></li><li><b>02</b><span>تكسير</span></li><li><b>03</b><span>طحن</span></li><li><b>04</b><span>فصل</span></li><li><b>05</b><span>إذابة</span></li><li><b>06</b><span>امتصاص</span></li><li><b>07</b><span>سبيكة</span></li></ol>
+      <div class="jy-hint" aria-hidden="true"><span></span>انزل</div>
+      <div class="jy-fade" aria-hidden="true"></div>
     </div>
   </section>
+
   <section class="hero" style="padding:0">
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="h-shape s1" aria-hidden="true"></div><div class="h-shape s2" aria-hidden="true"></div><div class="h-shape s3" aria-hidden="true"></div>
@@ -861,7 +921,7 @@
         <a class="sc" href="#jinchan"><span class="ci g"><svg><use href="#i-bag"/></svg></span>جينشان<small>المواصفات</small></a>
         <a class="sc" href="#products"><span class="ci a"><svg><use href="#i-carbon"/></svg></span>الفحم النشط<small>الأنواع</small></a>
         <a class="sc" href="#equipment"><span class="ci g"><svg><use href="#i-bars"/></svg></span>معدات التنقية<small>المتاح</small></a>
-        <a class="sc" href="#story"><span class="ci a"><svg><use href="#i-book"/></svg></span>حكاية الدهب<small>خطوة بخطوة</small></a>
+        <a class="sc" href="#journey"><span class="ci a"><svg><use href="#i-book"/></svg></span>حكاية الدهب<small>خطوة بخطوة</small></a>
         <a class="sc" href="#faq"><span class="ci a"><svg><use href="#i-q"/></svg></span>الأسئلة<small>إجابات سريعة</small></a>
         <a class="sc" data-wa="السلام عليكم، عايز عرض سعر" href="#contact"><span class="ci w"><svg><use href="#i-wa"/></svg></span>عرض سعر<small>على واتساب</small></a>
       </nav>
@@ -957,75 +1017,6 @@
           <li><b>4.5</b><span>طن كرات طحن صلب</span></li>
           <li><b>14</b><span>مخفض سرعة</span></li>
         </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="story dark" id="story">
-    <div class="wrap">
-      <div class="head" data-reveal>
-        <span class="kick"><svg viewBox="0 0 24 30"><use href="#i-drop"/></svg>حكاية جرام دهب</span>
-        <h2>إزاي الدهب بيطلع من الصخر؟</h2>
-        <p>حكاية بسيطة لكل خطوة، ومنتجاتنا داخلة فيها من الأول للآخر.</p>
-      </div>
-    </div>
-    <div class="reel" id="reel" style="--steps:6">
-      <div class="reel-stage">
-        <canvas id="reelCv" aria-hidden="true"></canvas>
-        <div class="reel-shade" aria-hidden="true"></div>
-        <div class="reel-steps">
-          <article class="rs on" data-i="0">
-            <span class="rs-n" aria-hidden="true">01</span>
-            <span class="rs-tag">الخام</span>
-            <h3>الدهب مستخبي في الصخر</h3>
-            <p>الدهب بيبقى ذرات صغيرة متفرقة جوه الصخر، وأغلبه مش بيبان بالعين. أول خطوة إن عينة من الخام تتحلل في معمل، ونتأكد إن فيه دهب يستاهل الشغل.</p>
-            
-          </article>
-          <article class="rs" data-i="1">
-            <span class="rs-n" aria-hidden="true">02</span>
-            <span class="rs-tag">التكسير والطحن</span>
-            <h3>نكسّر الخام ونطحنه</h3>
-            <p>الكسارة بتكسّر الحجر لقطع صغيرة، والمطحنة بتطحنه لحد ما يبقى بودرة ناعمة زي الدقيق، فذرات الدهب المحبوسة بتتحرر.</p>
-            <a class="prod-tag" href="#equipment"><svg><use href="#i-bars"/></svg>الكسارات والمطاحن</a>
-          </article>
-          <article class="rs" data-i="2">
-            <span class="rs-n" aria-hidden="true">03</span>
-            <span class="rs-tag">الفصل بالجاذبية</span>
-            <h3>الدهب التقيل بيتفصل لوحده</h3>
-            <p>الدهب أتقل بكتير من الرمل. البودرة بتعدّي مع الميه على طاولة الهز والطرد المركزي، فالدهب بيقعد تحت والرمل بيمشي مع الميه.</p>
-            <a class="prod-tag" href="#equipment"><svg><use href="#i-bars"/></svg>طاولات الفصل والطرد المركزي</a>
-          </article>
-          <article class="rs" data-i="3">
-            <span class="rs-n" aria-hidden="true">04</span>
-            <span class="rs-tag">جينشان</span>
-            <h3>جينشان بيدوّب الدهب الناعم</h3>
-            <p>الدهب الناعم جدًا مش بيتمسك بالجاذبية. محلول جينشان بيترش على كومة الخام أو بيتقلّب معاه في خزانات الخلط، فيدوّب ذرات الدهب ويشيلها معاه.</p>
-            <a class="prod-tag" href="#jinchan"><svg viewBox="0 0 24 30"><use href="#i-dropc"/></svg>جينشان JIN CHAN</a>
-          </article>
-          <article class="rs" data-i="4">
-            <span class="rs-n" aria-hidden="true">05</span>
-            <span class="rs-tag">الفحم النشط</span>
-            <h3>الفحم النشط بيمسك الدهب</h3>
-            <p>المحلول اللي فيه الدهب بيعدّي على الفحم النشط. الفحم بيمسك ذرات الدهب ويسيب الباقي يعدّي.</p>
-            <a class="prod-tag" href="#products"><svg><use href="#i-carbon"/></svg>الفحم النشط</a>
-          </article>
-          <article class="rs" data-i="5">
-            <span class="rs-n" aria-hidden="true">06</span>
-            <span class="rs-tag">الصهر والسبيكة</span>
-            <h3>الصهر: الدهب بيبقى سبيكة</h3>
-            <p>الدهب بيتفصل من الفحم، وبعدين بيتصهر في بوتقة على حرارة فوق <b class="rs-heat"><span data-heat>1064</span>°</b> مع البوراكس. الشوائب بتطفو وتتشال، ويفضل الدهب الصافي سبيكة.</p>
-            
-          </article>
-        </div>
-        <ol class="reel-bar" id="reelBar" aria-hidden="true"><li class="on"><i></i><span>الخام</span></li><li><i></i><span>التكسير والطحن</span></li><li><i></i><span>الفصل بالجاذبية</span></li><li><i></i><span>جينشان</span></li><li><i></i><span>الفحم النشط</span></li><li><i></i><span>الصهر والسبيكة</span></li></ol>
-        <div class="reel-hint" aria-hidden="true"><span></span>انزل عشان تكمّل الحكاية</div>
-      </div>
-    </div>
-    <div class="wrap">
-      <div class="story-end" data-reveal>
-        <p>كل خطوة بتعتمد على اللي قبلها. ولو المادة مغشوشة، <b>الدهب يفضل في الصخر</b>.</p>
-        <p class="story-note"><svg><use href="#i-alert"/></svg>ابعد عن الزئبق: أبخرته سامة جدًا وممنوع في أغلب الدول. والتنقيب في مصر محتاج تراخيص رسمية من الجهات المختصة.</p>
-        <a class="btn btn-gold" href="#trust"><svg><use href="#i-shield"/></svg>اعرف إزاي تشتري صح</a>
       </div>
     </div>
   </section>
@@ -1172,6 +1163,7 @@
         <details><summary>أعرف إزاي إن جينشان أصلي؟<span class="pm"></span></summary><div class="ans"><p>اتأكد إن البيانات كاملة على الشيكارة: الاسم JIN CHAN، والموديل SHJCA02، وشهادة ISO 9001:2015، والصلاحية. واتأكد إن الشيكارة مقفولة وسليمة، واشتري من شركة معروفة. <a href="#trust">اقرا التفاصيل</a></p></div></details>
         <details><summary>أطلب إزاي؟<span class="pm"></span></summary><div class="ans"><p>الطلب سهل:<br>1. اكتبلنا على واتساب عدد الأطنان اللي محتاجها (مثلاً: 5 طن).<br>2. نأكدلك السعر والكمية المتاحة.<br>3. نتفق على ميعاد الاستلام من مخزنا في أسوان (البيع والاستلام من عندنا، من غير توصيل).<br>للتواصل السريع: واتساب أو اتصال 01286665262</p></div></details>
         <details><summary>الاستلام بيبقى إزاي؟<span class="pm"></span></summary><div class="ans"><p>البيع والاستلام من مخزنا في أسوان مباشرة، من غير توصيل. بعد ما نتفق على الكمية والسعر، بنحدد معاك ميعاد الاستلام.</p></div></details>
+        <details><summary>ينفع أستخدم زئبق في الاستخلاص؟<span class="pm"></span></summary><div class="ans"><p>ابعد عن الزئبق: أبخرته سامة جدًا وممنوع في أغلب الدول. والتنقيب في مصر محتاج تراخيص رسمية من الجهات المختصة.</p></div></details>
         <details><summary>عندكم أنواع الفحم النشط ومعدات التنقية؟<span class="pm"></span></summary><div class="ans"><p>أيوه. اسألنا على واتساب عن الأنواع والعبوات والمعدات المتاحة وقت طلبك.</p></div></details>
       </div>
     </div>
@@ -1215,7 +1207,7 @@
       <div>
         <h4>اعرف أكتر</h4>
         <ul>
-          <li><a href="#story">حكاية الدهب</a></li>
+          <li><a href="#journey">حكاية الدهب</a></li>
           <li><a href="#trust">إزاي تتأكد إنه أصلي</a></li>
           <li><a href="#about">من نحن</a></li>
           <li><a href="#faq">الأسئلة الشائعة</a></li>
@@ -1274,15 +1266,8 @@ const PRODUCTS = [
     more: "#equipment", moreTxt: "شوف كل المعدات"
   }
 ];
-// scroll story: still picture + (optional) frames folder of each clip
-const REEL = [
-  { img: "img/story/s1.webp", dir: "img/story/c1", n: 32 },
-  { img: "img/story/s2.webp", dir: "img/story/c2", n: 32 },
-  { img: "img/story/s3.webp", dir: "img/story/c3", n: 32 },
-  { img: "img/story/s4.webp", dir: "img/story/c4", n: 32 },
-  { img: "img/story/s5.webp", dir: "img/story/c5", n: 32 },
-  { img: "img/story/s6.webp", dir: "img/story/c6", n: 32 }
-];
+// top journey: one folder of frames per clip
+const JOURNEY = [1, 2, 3, 4, 5, 6, 7].map(k => ({ dir: "img/journey/v" + k, n: 32 }));
 
 const EQUIPMENT = [
   { name: "كسارة فكية", en: "JAW CRUSHER", img: "img/eq-jaw-2.webp", step: "التكسير",
@@ -1440,93 +1425,55 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   document.querySelectorAll("main > section, main > div, footer").forEach(el => io2.observe(el));
 })();
 
-/* ===== opening scene: the drop falls on the rock, gold lights up, camera dives into the vein ===== */
+/* ===== top journey: scroll plays the clips frame by frame ===== */
 (() => {
-  const sec = document.getElementById("intro"); if (!sec) return;
-  const st = sec.querySelector(".intro-stage"), drop = sec.querySelector(".in-drop"), cv = document.getElementById("inSparks"), ctx = cv.getContext("2d");
-  const ic = document.querySelector(".badge-logo svg");
-  drop.innerHTML = '<svg viewBox="0 0 24 30"><defs><linearGradient id="inDropG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FB4F0"/><stop offset=".5" stop-color="#0E66AE"/><stop offset="1" stop-color="#08345F"/></linearGradient></defs><path fill="url(#inDropG)" d="M12 0C13.4 3 24 12.6 24 19.8C24 26.1 18.7 30 12 30C5.3 30 0 26.1 0 19.8C0 12.6 10.6 3 12 0Z"/><ellipse cx="8" cy="17" rx="2.2" ry="4" fill="rgba(255,255,255,.45)" transform="rotate(25 8 17)"/></svg>';
-  const R = Array.from({ length: 46 }, (_, i) => { const a = -Math.PI * (.08 + .84 * ((i * 37) % 46) / 46), v = .35 + ((i * 53) % 17) / 17 * .65; return { c: Math.cos(a), s: Math.sin(a), v, r: 1.5 + (i % 5) * .7, gold: i % 3 !== 0 }; });
-  const cl = (x, a, b) => Math.max(0, Math.min(1, (x - a) / (b - a)));
-  const ease = t => t * t * (3 - 2 * t), easeIn = t => t * t * t;
-  let W = 0, H = 0, P = -1, need = true;
-  const size = () => { W = cv.width = st.clientWidth; H = cv.height = st.clientHeight; need = true; };
-  const set = (k, v) => st.style.setProperty(k, v);
-  const draw = () => {
-    if (need) {
-      need = false; const p = P;
-      set("--p", p.toFixed(4));
-      // 1. fall
-      const fall = easeIn(cl(p, 0, .30)), hitY = H * .61 - drop.offsetHeight * .92, y0 = H * .04;
-      set("--dy", (y0 + (hitY - y0) * fall).toFixed(1) + "px");
-      const sq = cl(p, .30, .36); set("--dsx", (1 + sq * .7).toFixed(3)); set("--dsy", (1 - sq * .6).toFixed(3)); set("--do", (1 - sq).toFixed(3));
-      // 2. impact
-      const imp = cl(p, .30, .55);
-      set("--rs", (imp * 26).toFixed(2)); set("--ro", (imp > 0 ? 1 - imp : 0).toFixed(3));
-      set("--b", (.35 + ease(cl(p, .30, .45)) * .75).toFixed(3)); set("--sat", (.6 + cl(p, .3, .45) * .6).toFixed(3));
-      set("--g", (cl(p, .30, .40) * (1 - cl(p, .45, .6) * .4)).toFixed(3));
-      set("--t1", (1 - cl(p, .22, .32)).toFixed(3)); set("--t2", (cl(p, .36, .46) * (1 - cl(p, .62, .72))).toFixed(3));
-      // 3. dive into the vein
-      const z = ease(cl(p, .5, .95)); set("--z", (1 + z * 7).toFixed(3));
-      set("--f", ease(cl(p, .78, .93)).toFixed(3)); set("--n", ease(cl(p, .9, 1)).toFixed(3));
-      ctx.clearRect(0, 0, W, H);
-      if (imp > 0 && imp < 1) {
-        const cx = W / 2, cy = H * .61, m = Math.min(W, H);
-        for (const s of R) {
-          const t = imp, x = cx + s.c * s.v * m * .55 * t, y = cy + s.s * s.v * m * .55 * t + t * t * m * .35;
-          ctx.globalAlpha = (1 - t) * (s.gold ? 1 : .7); ctx.fillStyle = s.gold ? "#f6d27a" : "#8fd0ff";
-          ctx.beginPath(); ctx.arc(x, y, s.r * (1.4 - t), 0, 6.29); ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-    }
-    requestAnimationFrame(draw);
-  };
-  const onS = () => { const r = sec.getBoundingClientRect(), tot = r.height - innerHeight, np = Math.max(0, Math.min(1, -r.top / Math.max(1, tot))); if (np !== P) { P = np; need = true; } };
-  let lw = 0; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; size(); } onS(); });
-  addEventListener("scroll", onS, { passive: true });
-  lw = innerWidth; size(); onS(); requestAnimationFrame(draw);
-})();
-
-/* ===== story reel: scroll plays the clips frame by frame ===== */
-(() => {
-  const reel = document.getElementById("reel"); if (!reel) return;
-  const cv = document.getElementById("reelCv"), ctx = cv.getContext("2d");
-  const steps = [...reel.querySelectorAll(".rs")], bars = [...reel.querySelectorAll(".reel-bar li")];
-  const SC = REEL.map(r => ({ ...r, still: null, fr: [] }));
-  const N = SC.length; let started = false, cur = -1, need = true, heatDone = false;
+  const sec = document.getElementById("journey"); if (!sec) return;
+  const st = sec.querySelector(".jy-stage"), cv = document.getElementById("jyCv"), ctx = cv.getContext("2d");
+  const segs = [...sec.querySelectorAll(".jy-seg")], dots = [...sec.querySelectorAll(".jy-steps li")], num = document.getElementById("jyNum");
+  const hdr = document.getElementById("hdr");
+  const C = JOURNEY.map(c => ({ ...c, fr: [] })), N = C.length;
+  let P = 0, cur = -1, need = true, mob = false;
   const load = src => new Promise(res => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-  const start = async () => {
-    if (started) return; started = true;
-    for (const s of SC) { s.still = await load(s.img); need = true; }
-    for (const s of SC) for (let i = 0; i < s.n; i++) { s.fr[i] = await load(`${s.dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; }
-    need = true;
+  // first clip first (the loading screen waits for it), then the rest in order
+  const first = Promise.all(Array.from({ length: C[0].n }, (_, i) => load(`${C[0].dir}/${String(i).padStart(2, "0")}.webp`).then(im => { C[0].fr[i] = im; need = true; })));
+  window.__jyReady = first;
+  first.then(async () => { for (let k = 1; k < N; k++) for (let i = 0; i < C[k].n; i++) { C[k].fr[i] = await load(`${C[k].dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; } need = true; });
+  const pick = (c, t) => { let i = Math.round(t * (c.n - 1)); for (let d = 0; d < c.n; d++) { if (c.fr[i - d]) return c.fr[i - d]; if (c.fr[i + d]) return c.fr[i + d]; } return null; };
+  const paint = (im, a) => {
+    if (!im) return; const W = cv.width, H = cv.height;
+    let r = Math.max(W / im.width, H / im.height) * 1.02, dx = -W * .19;
+    if (mob) { r = Math.max(W * 1.4 / im.width, H * .5 / im.height); dx = 0; }
+    const w = im.width * r, h = im.height * r, y = mob ? H * .64 - h / 2 : (H - h) / 2 - H * .05;
+    ctx.globalAlpha = a; ctx.drawImage(im, (W - w) / 2 + dx, y, w, h); ctx.globalAlpha = 1;
+    const xr = (W - w) / 2 + dx + w;
+    if (!mob && a === 1 && xr < W + 2) { const g = ctx.createLinearGradient(xr - w * .12, 0, xr, 0); g.addColorStop(0, "rgba(233,231,227,0)"); g.addColorStop(1, "#e9e7e3"); ctx.fillStyle = g; ctx.fillRect(xr - w * .12, 0, W - xr + w * .12, H); }
+    if (mob && a === 1) { const g = ctx.createLinearGradient(0, y, 0, y + h * .22); g.addColorStop(0, "#e9e7e3"); g.addColorStop(1, "rgba(233,231,227,0)"); ctx.fillStyle = g; ctx.fillRect(0, y - 2, W, h * .22 + 2); }
   };
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); }, { rootMargin: "150% 0px" }).observe(reel);
-  const pick = (s, t) => { if (s.n) { let i = Math.round(t * (s.n - 1)); for (let d = 0; d < s.n; d++) { if (s.fr[i - d]) return s.fr[i - d]; if (s.fr[i + d]) return s.fr[i + d]; } } return s.still; };
-  const cover = (im, a, z) => {
-    if (!im) return; const W = cv.width, H = cv.height, r = Math.max(W / im.width, H / im.height) * z, w = im.width * r, h = im.height * r;
-    ctx.globalAlpha = a; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); ctx.globalAlpha = 1;
-  };
-  const size = () => { const r = cv.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); need = true; };
-  let P = 0;
+  const size = () => { const r = st.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); mob = r.width < 700; need = true; };
   const draw = () => {
     if (need) {
       need = false;
-      const x = P * N, i = Math.min(N - 1, Math.floor(x)), t = Math.min(1, x - i), s = SC[i];
-      ctx.fillStyle = "#06121f"; ctx.fillRect(0, 0, cv.width, cv.height);
-      cover(pick(s, Math.min(1, t / .88)), 1, 1.02 + t * .08);
-      if (t > .82 && i < N - 1) cover(pick(SC[i + 1], 0), (t - .82) / .18, 1.02);
-      if (i !== cur) { cur = i; steps.forEach((el, k) => el.classList.toggle("on", k === i)); if (i === N - 1 && !heatDone) { heatDone = true; heat(); } }
-      bars.forEach((b, k) => { b.classList.toggle("on", k === i); b.classList.toggle("done", k < i); b.querySelector("i").style.setProperty("--k", k < i ? 1 : k === i ? t : 0); });
-      reel.classList.toggle("moved", P > .02);
+      const pp = Math.min(1, P / .94), x = pp * N, i = Math.min(N - 1, Math.floor(x)), t = Math.min(1, x - i);
+      ctx.fillStyle = "#e9e7e3"; ctx.fillRect(0, 0, cv.width, cv.height);
+      paint(pick(C[i], Math.min(1, t / .85)), 1);
+      if (t > .85 && i < N - 1) paint(pick(C[i + 1], 0), (t - .85) / .15);
+      if (i !== cur) {
+        cur = i; segs.forEach((el, k) => el.classList.toggle("on", k === i));
+        dots.forEach((d, k) => { d.classList.toggle("on", k === i); d.classList.toggle("done", k < i); });
+        num.textContent = String(i + 1).padStart(2, "0");
+      }
+      st.style.setProperty("--jf", Math.max(0, (P - .94) / .06).toFixed(3));
+      sec.classList.toggle("moved", P > .01);
     }
     requestAnimationFrame(draw);
   };
-  const heat = () => { const el = reel.querySelector("[data-heat]"); if (!el || calm) return; const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / 1400); el.textContent = Math.round(1064 * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); };
-  const onS = () => { const r = reel.getBoundingClientRect(), total = r.height - innerHeight; const np = Math.max(0, Math.min(1, -r.top / Math.max(1, total))); if (np !== P) { P = np; need = true; } };
-  addEventListener("scroll", onS, { passive: true });
+  const onS = () => {
+    const r = sec.getBoundingClientRect(), tot = r.height - innerHeight, np = Math.max(0, Math.min(1, -r.top / Math.max(1, tot)));
+    if (np !== P) { P = np; need = true; }
+    hdr.classList.toggle("on-light", r.bottom > 80);
+  };
   let lw = 0; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; size(); } onS(); });
+  addEventListener("scroll", onS, { passive: true });
   lw = innerWidth; size(); onS(); requestAnimationFrame(draw);
 })();
 
@@ -1576,7 +1523,8 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { goLoaded(); o.dis
   const imgs = [...document.images].filter(i => i.loading !== "lazy");
   const minT = seen ? 450 : 1900, maxT = 5000, t0 = performance.now();
   let shown = 0, done = false;
-  const real = () => { const ok = imgs.filter(i => i.complete).length / Math.max(1, imgs.length); const f = document.fonts && document.fonts.status === "loaded" ? 1 : 0; return (ok * .8 + f * .2); };
+  let jy = 0; (window.__jyReady || Promise.resolve()).then(() => jy = 1);
+  const real = () => { const ok = imgs.filter(i => i.complete).length / Math.max(1, imgs.length); const f = document.fonts && document.fonts.status === "loaded" ? 1 : 0; return (ok * .4 + f * .1 + jy * .5); };
   const tick = t => {
     const el = t - t0, byTime = Math.min(1, el / minT), target = el > maxT ? 1 : Math.min(byTime, real() < .999 ? Math.max(real(), byTime * .9) : 1);
     shown += (target - shown) * .18; if (target >= 1 && shown > .995) shown = 1;
