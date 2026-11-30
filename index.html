@@ -251,7 +251,7 @@
   header.on-light:not(.solid){background:rgba(12,31,58,.92)}
 
   /* ---------- top journey (scroll plays the videos) ---------- */
-  .journey{position:relative;height:calc(var(--segs) * 75vh + 60vh);background:#e9e7e3;padding:0}
+  .journey{position:relative;height:calc((var(--segs) + 1.2) * 75vh + 60vh);background:#e9e7e3;padding:0}
   .jy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9e7e3;color:var(--navy)}
   #jyCv{position:absolute;inset:0;width:100%;height:100%;display:block}
   .jy-copy{position:absolute;inset-inline-start:clamp(20px,6vw,110px);top:calc(var(--hdr) + clamp(30px,8vh,90px));width:min(520px,calc(100% - 40px))}
@@ -645,7 +645,7 @@
     .products{grid-template-columns:1fr}
     .eq-grid{grid-template-columns:repeat(2,1fr)}
     .nums{grid-template-columns:repeat(2,1fr);gap:30px 18px}
-    .journey{height:calc(var(--segs) * 65vh + 50vh)}
+    .journey{height:calc((var(--segs) + 1.2) * 65vh + 50vh)}
     .jy-copy{top:calc(var(--hdr) + 22px)}
     .jy-t{font-size:clamp(58px,17vw,92px)}
     .jy-sub{font-size:16px;margin-top:10px}
@@ -1267,7 +1267,7 @@ const PRODUCTS = [
   }
 ];
 // top journey: one folder of frames per clip
-const JOURNEY = [1, 2, 3, 4, 5, 6, 7].map(k => ({ dir: "img/journey/v" + k, n: k === 1 ? 48 : 32 }));
+const JOURNEY = [1, 2, 3, 4, 5, 6, 7].map(k => ({ dir: "img/journey/v" + k, n: k === 1 ? 80 : 32, w: k === 1 ? 2.2 : 1, full: k === 1 ? 48 : 999 }));
 
 const EQUIPMENT = [
   { name: "كسارة فكية", en: "JAW CRUSHER", img: "img/eq-jaw-2.webp", step: "التكسير",
@@ -1431,16 +1431,18 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   const st = sec.querySelector(".jy-stage"), cv = document.getElementById("jyCv"), ctx = cv.getContext("2d");
   const segs = [...sec.querySelectorAll(".jy-seg")], dots = [...sec.querySelectorAll(".jy-steps li")], num = document.getElementById("jyNum");
   const hdr = document.getElementById("hdr");
-  const C = JOURNEY.map(c => ({ ...c, fr: [] })), N = C.length;
+  const C = JOURNEY.map(c => ({ w: 1, ...c, fr: [] })), N = C.length, TW = C.reduce((a, c) => a + c.w, 0);
   let P = 0, cur = -1, need = true, mob = false;
   const load = src => new Promise(res => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
   // first clip first (the loading screen waits for it), then the rest in order
-  const first = Promise.all(Array.from({ length: C[0].n }, (_, i) => load(`${C[0].dir}/${String(i).padStart(2, "0")}.webp`).then(im => { C[0].fr[i] = im; need = true; })));
+  const first = Promise.all(Array.from({ length: Math.min(C[0].n, 24) }, (_, i) => load(`${C[0].dir}/${String(i).padStart(2, "0")}.webp`).then(im => { C[0].fr[i] = im; need = true; })));
   window.__jyReady = first;
-  first.then(async () => { for (let k = 1; k < N; k++) for (let i = 0; i < C[k].n; i++) { C[k].fr[i] = await load(`${C[k].dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; } need = true; });
-  const pick = (c, t) => { let i = Math.round(t * (c.n - 1)); for (let d = 0; d < c.n; d++) { if (c.fr[i - d]) return c.fr[i - d]; if (c.fr[i + d]) return c.fr[i + d]; } return null; };
-  const paint = (im, a) => {
+  first.then(async () => { for (let k = 0; k < N; k++) for (let i = (k ? 0 : 24); i < C[k].n; i++) { C[k].fr[i] = await load(`${C[k].dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; } need = true; });
+  const pick = (c, t) => { let i = Math.round(t * (c.n - 1)); for (let d = 0; d < c.n; d++) { if (c.fr[i - d]) return [c.fr[i - d], i - d >= c.full]; if (c.fr[i + d]) return [c.fr[i + d], i + d >= c.full]; } return [null, false]; };
+  const paint = ([im, full], a) => {
     if (!im) return; const W = cv.width, H = cv.height;
+    if (full) { const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r; ctx.globalAlpha = a; ctx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+      const g = mob ? ctx.createLinearGradient(0, 0, 0, H * .5) : ctx.createLinearGradient(W, 0, W * .42, 0); g.addColorStop(0, "rgba(233,231,227,.92)"); g.addColorStop(mob ? .55 : .45, "rgba(233,231,227,.55)"); g.addColorStop(1, "rgba(233,231,227,0)"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; return; }
     let r = Math.max(W / im.width, H / im.height) * 1.02, dx = -W * .19;
     if (mob) { r = Math.max(W * 1.4 / im.width, H * .5 / im.height); dx = 0; }
     const w = im.width * r, h = im.height * r, y = mob ? H * .64 - h / 2 : (H - h) / 2 - H * .05;
@@ -1453,7 +1455,7 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   const draw = () => {
     if (need) {
       need = false;
-      const pp = Math.min(1, P / .94), x = pp * N, i = Math.min(N - 1, Math.floor(x)), t = Math.min(1, x - i);
+      const pp = Math.min(1, P / .94) * TW; let i = 0, acc = 0; while (i < N - 1 && acc + C[i].w <= pp) { acc += C[i].w; i++; } const t = Math.min(1, (pp - acc) / C[i].w);
       ctx.fillStyle = "#e9e7e3"; ctx.fillRect(0, 0, cv.width, cv.height);
       paint(pick(C[i], Math.min(1, t / .85)), 1);
       if (t > .85 && i < N - 1) paint(pick(C[i + 1], 0), (t - .85) / .15);
