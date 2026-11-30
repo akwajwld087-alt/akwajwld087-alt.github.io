@@ -1267,7 +1267,7 @@ const PRODUCTS = [
   }
 ];
 // top journey: one folder of frames per clip
-const JOURNEY = [1, 2, 3, 4, 5, 6, 7].map(k => ({ dir: "img/journey/v" + k, n: 32 }));
+const JOURNEY = [1, 2, 3, 4, 5, 6, 7].map(k => ({ dir: "img/journey/v" + k, n: k === 1 ? 48 : 32 }));
 
 const EQUIPMENT = [
   { name: "كسارة فكية", en: "JAW CRUSHER", img: "img/eq-jaw-2.webp", step: "التكسير",
