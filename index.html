@@ -247,43 +247,6 @@
   .num b em{font-style:normal;font-size:.6em}
   .num small{display:block;color:#b9c6d8;font-size:16px;margin-top:10px}
 
-  /* during the opening show: nothing on top of the video */
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-  header,.fab,.totop,.mbar{transition:transform .5s var(--ease),opacity .4s}
-  body.show-on header{transform:translateY(-110%);opacity:0;pointer-events:none}
-  body.show-on .fab,body.show-on .totop,body.show-on .mbar{opacity:0;pointer-events:none;transform:translateY(30px)}
-
-  /* ---------- top journey (scroll plays the videos) ---------- */
-  .journey{position:relative;height:520vh;background:#e9e7e3;padding:0}
-  .jy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9e7e3;color:var(--navy)}
-  #jyCv{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .jy-copy{position:absolute;inset-inline-start:clamp(20px,6vw,110px);top:calc(var(--hdr) + clamp(30px,8vh,90px));width:min(520px,calc(100% - 40px))}
-  .jy-seg{position:absolute;inset-inline-start:0;top:0;width:100%;pointer-events:none}
-  .jy-seg>*{opacity:0;transform:translateY(60px);transition:opacity .5s var(--ease),transform .8s var(--ease)}
-  .jy-seg.on>*{opacity:1;transform:none;pointer-events:auto}
-  .jy-seg.on>*:nth-child(2){transition-delay:.06s}.jy-seg.on>*:nth-child(3){transition-delay:.12s}.jy-seg.on>*:nth-child(4){transition-delay:.18s}.jy-seg.on>*:nth-child(5){transition-delay:.24s}
-  .jy-en{display:block;font-family:Outfit,sans-serif;font-weight:800;font-size:clamp(14px,1.3vw,17px);letter-spacing:.32em;color:var(--gold-d);margin-bottom:6px;direction:ltr;text-align:right}
-  .jy-t{margin:0;white-space:nowrap;font-weight:800;font-size:clamp(64px,10.5vw,170px);line-height:.95;letter-spacing:-.01em;color:var(--navy-2)}
-  .jy-sub{margin:16px 0 0;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:#3d4b5f;max-width:34ch;line-height:1.7}
-  .jy-brand img{width:64px;height:64px;margin-bottom:14px;filter:drop-shadow(0 8px 18px rgba(16,40,74,.25))}
-  .jy-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;color:var(--aqua);font-weight:800;text-decoration:none;font-size:16px}
-  .jy-link svg{width:18px;height:18px}
-  .jy-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .jy-count{position:absolute;inset-inline-end:clamp(20px,5vw,80px);bottom:clamp(70px,11vh,110px);font-family:Outfit,sans-serif;font-weight:800;color:var(--navy-2);direction:ltr;display:flex;align-items:baseline;gap:4px}
-  .jy-count b{font-size:clamp(40px,5vw,72px);line-height:1}
-  .jy-count span{font-size:18px;color:#7d8896}
-  .jy-steps{position:absolute;inset-inline:clamp(20px,6vw,110px);bottom:clamp(24px,5vh,48px);display:grid;grid-template-columns:repeat(var(--segs),1fr);gap:10px;list-style:none;margin:0;padding:0}
-  .jy-steps li{border-top:3px solid rgba(16,40,74,.14);padding-top:8px;display:flex;gap:8px;align-items:baseline;color:#8a94a2;font-weight:800;font-size:14px;transition:color .4s,border-color .4s}
-  .jy-steps li b{font-family:Outfit,sans-serif;font-size:12px}
-  .jy-steps li.on{color:var(--navy-2);border-color:var(--gold)}
-  .jy-steps li.done{color:#5d6878;border-color:rgba(200,155,78,.55)}
-  .jy-hint{position:absolute;left:50%;bottom:clamp(80px,12vh,110px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:#5d6878;font-size:13px;font-weight:800;transition:opacity .4s}
-  .jy-hint span{width:18px;height:28px;border:2px solid currentColor;border-radius:10px;position:relative}
-  .jy-hint span::after{content:"";position:absolute;left:50%;top:5px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:currentColor;animation:wheel 1.6s ease-in-out infinite}
-  .journey.moved .jy-hint{opacity:0}
-  .jy-fade{position:absolute;inset:0;background:#0C1F3A;opacity:var(--jf,0);pointer-events:none}
-  @keyframes wheel{50%{transform:translateY(7px);opacity:.3}}
-
   /* ---------- loading screen ---------- */
   html.pre-on,html.pre-on body{overflow:hidden}
   #pre{position:fixed;inset:0;z-index:200;pointer-events:none}
@@ -299,7 +262,7 @@
 
   /* ---------- shortcuts ---------- */
   .shortcuts{position:relative;z-index:5;margin-top:-80px}
-  .sc-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;background:#fff;border-radius:36px;padding:14px;box-shadow:0 24px 60px rgba(16,40,74,.16)}
+  .sc-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;background:#fff;border-radius:36px;padding:14px;box-shadow:0 24px 60px rgba(16,40,74,.16)}
   .sc{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 8px 16px;border-radius:24px;text-decoration:none;color:var(--navy);font-weight:800;font-size:15.5px;text-align:center;line-height:1.3;transition:background .3s,transform .35s var(--ease)}
   .sc:hover{background:var(--mist);transform:translateY(-4px)}
   .sc .ci{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;transition:transform .5s var(--ease)}
@@ -648,16 +611,6 @@
     .products{grid-template-columns:1fr}
     .eq-grid{grid-template-columns:repeat(2,1fr)}
     .nums{grid-template-columns:repeat(2,1fr);gap:30px 18px}
-    .journey{height:450vh}
-    .jy-copy{top:calc(var(--hdr) + 22px)}
-    .jy-t{font-size:clamp(58px,17vw,92px)}
-    .jy-sub{font-size:16px;margin-top:10px}
-    .jy-count{bottom:86px}
-    .jy-count b{font-size:34px}
-    .jy-steps{gap:5px;bottom:24px}
-    .jy-steps li span{display:none}
-    .jy-steps li{justify-content:center}
-    .jy-hint{bottom:150px}
     .line-card{grid-template-columns:1fr;padding:32px 22px}
     .prod.feature{grid-row:auto}
     .reel-shade{background:linear-gradient(0deg,rgba(6,18,31,.95) 0%,rgba(6,18,31,.7) 42%,rgba(6,18,31,0) 70%)}
@@ -746,7 +699,6 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
     .js [data-reveal],.js .hero *:not(.cv-card),.js .head h2 .w{opacity:1!important;transform:none!important}
-    .jy-seg>*{transition:none}
     .rot>span:not(.on){display:none}
     .drop-outline path{stroke-dashoffset:0!important}
   }
@@ -798,7 +750,6 @@
     </a>
     <nav class="links" aria-label="أقسام الموقع">
       <a href="#products">المنتجات</a>
-      <a href="#journey">حكاية الدهب</a>
       <a href="#trust">الأصلي</a>
       <a href="#about">من نحن</a>
       <a href="#faq">الأسئلة</a>
@@ -820,7 +771,6 @@
 
 <nav class="sheet" id="sheet" aria-label="القايمة">
   <a class="it" href="#products"><svg><use href="#i-bag"/></svg>المنتجات</a>
-  <a class="it" href="#journey"><svg><use href="#i-book"/></svg>حكاية الدهب</a>
   <a class="it" href="#trust"><svg><use href="#i-shield"/></svg>إزاي تتأكد إنه أصلي</a>
   <a class="it" href="#jinchan"><svg><use href="#i-tag"/></svg>مواصفات جينشان</a>
   <a class="it" href="#about"><svg><use href="#i-users"/></svg>من نحن</a>
@@ -832,25 +782,17 @@
 </nav>
 
 <main id="top">
-  <section class="journey" id="journey" aria-label="أكوا جولد">
-    <h1 class="sr-only">أكوا جولد: خامات ومعدات استخلاص الدهب من أسوان</h1>
-    <div class="jy-stage">
-      <canvas id="jyCv" aria-hidden="true"></canvas>
-      <div class="jy-fade" aria-hidden="true"></div>
-    </div>
-  </section>
-
   <section class="hero" style="padding:0">
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="h-shape s1" aria-hidden="true"></div><div class="h-shape s2" aria-hidden="true"></div><div class="h-shape s3" aria-hidden="true"></div>
     <div class="wrap hero2">
       <div class="hero-copy">
         <div class="slogan"><svg><use href="#i-spark"/></svg>الأصلي من مصدره</div>
-        <h2 class="h1">
+        <h1>
           <span class="ln"><span>كل خامات ومعدات</span></span>
           <span class="ln"><span>استخلاص الدهب</span></span>
           <span class="ln"><span class="rot" id="rot" aria-live="off"><span class="grad-text on">في مكان واحد</span><span class="grad-text">جينشان الأصلي</span><span class="grad-text">الفحم النشط</span><span class="grad-text">كسارات ومطاحن</span><span class="grad-text">طاولات فصل</span></span></span>
-        </h2>
+        </h1>
         <p class="lead">أكوا جولد في أسوان: <b>جينشان الأصلي</b>، <b>والفحم النشط</b>، <b>والمعدات</b> من الكسارة للطاحونة لطاولة الفصل. اسأل على أي منتج وهنرد عليك بالسعر والمتاح.</p>
       </div>
       <div class="cv-stage">
@@ -878,7 +820,6 @@
         <a class="sc" href="#jinchan"><span class="ci g"><svg><use href="#i-bag"/></svg></span>جينشان<small>المواصفات</small></a>
         <a class="sc" href="#products"><span class="ci a"><svg><use href="#i-carbon"/></svg></span>الفحم النشط<small>الأنواع</small></a>
         <a class="sc" href="#equipment"><span class="ci g"><svg><use href="#i-bars"/></svg></span>معدات التنقية<small>المتاح</small></a>
-        <a class="sc" href="#journey"><span class="ci a"><svg><use href="#i-book"/></svg></span>حكاية الدهب<small>خطوة بخطوة</small></a>
         <a class="sc" href="#faq"><span class="ci a"><svg><use href="#i-q"/></svg></span>الأسئلة<small>إجابات سريعة</small></a>
         <a class="sc" data-wa="السلام عليكم، عايز عرض سعر" href="#contact"><span class="ci w"><svg><use href="#i-wa"/></svg></span>عرض سعر<small>على واتساب</small></a>
       </nav>
@@ -1164,7 +1105,6 @@
       <div>
         <h4>اعرف أكتر</h4>
         <ul>
-          <li><a href="#journey">حكاية الدهب</a></li>
           <li><a href="#trust">إزاي تتأكد إنه أصلي</a></li>
           <li><a href="#about">من نحن</a></li>
           <li><a href="#faq">الأسئلة الشائعة</a></li>
@@ -1223,9 +1163,6 @@ const PRODUCTS = [
     more: "#equipment", moreTxt: "شوف كل المعدات"
   }
 ];
-// top journey: one folder of frames per clip
-const JOURNEY = [{ dir: "img/journey/v1", n: 136, w: 1, full: 72 }];
-
 const EQUIPMENT = [
   { name: "كسارة فكية", en: "JAW CRUSHER", img: "img/eq-jaw-2.webp", step: "التكسير",
     desc: "أول مرحلة: بتكسر الحجر الكبير لقطع صغيرة.", specs: ["200×300", "250×400", "300×500"] },
@@ -1382,56 +1319,6 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   document.querySelectorAll("main > section, main > div, footer").forEach(el => io2.observe(el));
 })();
 
-/* ===== top journey: scroll plays the clips frame by frame ===== */
-(() => {
-  const sec = document.getElementById("journey"); if (!sec) return;
-  const st = sec.querySelector(".jy-stage"), cv = document.getElementById("jyCv"), ctx = cv.getContext("2d");
-
-  const hdr = document.getElementById("hdr");
-  const C = JOURNEY.map(c => ({ w: 1, ...c, fr: [] })), N = C.length, TW = C.reduce((a, c) => a + c.w, 0);
-  let P = 0, cur = -1, need = true, mob = false;
-  const load = src => new Promise(res => { const im = new Image(); im.decoding = "async"; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
-  // first clip first (the loading screen waits for it), then the rest in order
-  const first = Promise.all(Array.from({ length: Math.min(C[0].n, 24) }, (_, i) => load(`${C[0].dir}/${String(i).padStart(2, "0")}.webp`).then(im => { C[0].fr[i] = im; need = true; })));
-  window.__jyReady = first;
-  first.then(async () => { for (let k = 0; k < N; k++) for (let i = (k ? 0 : 24); i < C[k].n; i++) { C[k].fr[i] = await load(`${C[k].dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; } need = true; });
-  const pick = (c, t) => { let i = Math.round(t * (c.n - 1)); for (let d = 0; d < c.n; d++) { if (c.fr[i - d]) return [c.fr[i - d], i - d >= c.full, i - d]; if (c.fr[i + d]) return [c.fr[i + d], i + d >= c.full, i + d]; } return [null, false]; };
-  const paint = ([im, full, idx], a) => {
-    if (!im) return; const W = cv.width, H = cv.height;
-    if (full) { const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r; ctx.globalAlpha = a; ctx.drawImage(im, mob ? W / 2 - w * (idx >= 104 ? .45 : .6) : (W - w) / 2, (H - h) / 2, w, h);
-      ctx.globalAlpha = 1; return; }
-    let r = Math.max(W / im.width, H / im.height), dx = 0;
-    if (mob) { r = W * 1.15 / im.width; dx = 0; }
-    const w = im.width * r, h = im.height * r, y = (H - h) / 2;
-    ctx.globalAlpha = a; ctx.drawImage(im, (W - w) / 2 + dx, y, w, h); ctx.globalAlpha = 1;
-    const xr = (W - w) / 2 + dx + w;
-    if (!mob && a === 1 && xr < W + 2) { const g = ctx.createLinearGradient(xr - w * .12, 0, xr, 0); g.addColorStop(0, "rgba(233,231,227,0)"); g.addColorStop(1, "#e9e7e3"); ctx.fillStyle = g; ctx.fillRect(xr - w * .12, 0, W - xr + w * .12, H); }
-    if (mob && a === 1) { const g = ctx.createLinearGradient(0, y, 0, y + h * .22); g.addColorStop(0, "#e9e7e3"); g.addColorStop(1, "rgba(233,231,227,0)"); ctx.fillStyle = g; ctx.fillRect(0, y - 2, W, h * .22 + 2); }
-    if (mob && a === 1) { const g2 = ctx.createLinearGradient(0, y + h * .8, 0, y + h); g2.addColorStop(0, "rgba(233,231,227,0)"); g2.addColorStop(1, "#e9e7e3"); ctx.fillStyle = g2; ctx.fillRect(0, y + h * .8, W, h * .2 + 2); }
-  };
-  const size = () => { const r = st.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1); cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d); mob = r.width < 700; need = true; };
-  const draw = () => {
-    if (need) {
-      need = false;
-      const pp = Math.min(1, P / .94) * TW; let i = 0, acc = 0; while (i < N - 1 && acc + C[i].w <= pp) { acc += C[i].w; i++; } const t = Math.min(1, (pp - acc) / C[i].w);
-      ctx.fillStyle = "#e9e7e3"; ctx.fillRect(0, 0, cv.width, cv.height);
-      paint(pick(C[i], Math.min(1, t / .85)), 1);
-      if (t > .85 && i < N - 1) paint(pick(C[i + 1], 0), (t - .85) / .15);
-      st.style.setProperty("--jf", Math.max(0, (P - .94) / .06).toFixed(3));
-      sec.classList.toggle("moved", P > .01);
-    }
-    requestAnimationFrame(draw);
-  };
-  const onS = () => {
-    const r = sec.getBoundingClientRect(), tot = r.height - innerHeight, np = Math.max(0, Math.min(1, -r.top / Math.max(1, tot)));
-    if (np !== P) { P = np; need = true; }
-    document.body.classList.toggle("show-on", r.bottom > innerHeight * .35);
-  };
-  let lw = 0; addEventListener("resize", () => { if (innerWidth !== lw) { lw = innerWidth; size(); } onS(); });
-  addEventListener("scroll", onS, { passive: true });
-  lw = innerWidth; size(); onS(); requestAnimationFrame(draw);
-})();
-
 /* giant lines slide with the scroll */
 (() => {
   const m = document.getElementById("mega"); if (!m || calm) return;
@@ -1478,8 +1365,7 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { goLoaded(); o.dis
   const imgs = [...document.images].filter(i => i.loading !== "lazy");
   const minT = seen ? 450 : 1900, maxT = 5000, t0 = performance.now();
   let shown = 0, done = false;
-  let jy = 0; (window.__jyReady || Promise.resolve()).then(() => jy = 1);
-  const real = () => { const ok = imgs.filter(i => i.complete).length / Math.max(1, imgs.length); const f = document.fonts && document.fonts.status === "loaded" ? 1 : 0; return (ok * .4 + f * .1 + jy * .5); };
+  const real = () => { const ok = imgs.filter(i => i.complete).length / Math.max(1, imgs.length); const f = document.fonts && document.fonts.status === "loaded" ? 1 : 0; return (ok * .8 + f * .2); };
   const tick = t => {
     const el = t - t0, byTime = Math.min(1, el / minT), target = el > maxT ? 1 : Math.min(byTime, real() < .999 ? Math.max(real(), byTime * .9) : 1);
     shown += (target - shown) * .18; if (target >= 1 && shown > .995) shown = 1;
