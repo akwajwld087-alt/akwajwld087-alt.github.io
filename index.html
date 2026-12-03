@@ -254,7 +254,7 @@
   body.show-on .fab,body.show-on .totop,body.show-on .mbar{opacity:0;pointer-events:none;transform:translateY(30px)}
 
   /* ---------- top journey (scroll plays the videos) ---------- */
-  .journey{position:relative;height:420vh;background:#e9e7e3;padding:0}
+  .journey{position:relative;height:520vh;background:#e9e7e3;padding:0}
   .jy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#e9e7e3;color:var(--navy)}
   #jyCv{position:absolute;inset:0;width:100%;height:100%;display:block}
   .jy-copy{position:absolute;inset-inline-start:clamp(20px,6vw,110px);top:calc(var(--hdr) + clamp(30px,8vh,90px));width:min(520px,calc(100% - 40px))}
@@ -648,7 +648,7 @@
     .products{grid-template-columns:1fr}
     .eq-grid{grid-template-columns:repeat(2,1fr)}
     .nums{grid-template-columns:repeat(2,1fr);gap:30px 18px}
-    .journey{height:360vh}
+    .journey{height:450vh}
     .jy-copy{top:calc(var(--hdr) + 22px)}
     .jy-t{font-size:clamp(58px,17vw,92px)}
     .jy-sub{font-size:16px;margin-top:10px}
@@ -1224,7 +1224,7 @@ const PRODUCTS = [
   }
 ];
 // top journey: one folder of frames per clip
-const JOURNEY = [{ dir: "img/journey/v1", n: 104, w: 1, full: 72 }];
+const JOURNEY = [{ dir: "img/journey/v1", n: 136, w: 1, full: 72 }];
 
 const EQUIPMENT = [
   { name: "كسارة فكية", en: "JAW CRUSHER", img: "img/eq-jaw-2.webp", step: "التكسير",
@@ -1395,10 +1395,10 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   const first = Promise.all(Array.from({ length: Math.min(C[0].n, 24) }, (_, i) => load(`${C[0].dir}/${String(i).padStart(2, "0")}.webp`).then(im => { C[0].fr[i] = im; need = true; })));
   window.__jyReady = first;
   first.then(async () => { for (let k = 0; k < N; k++) for (let i = (k ? 0 : 24); i < C[k].n; i++) { C[k].fr[i] = await load(`${C[k].dir}/${String(i).padStart(2, "0")}.webp`); if (i % 4 === 0) need = true; } need = true; });
-  const pick = (c, t) => { let i = Math.round(t * (c.n - 1)); for (let d = 0; d < c.n; d++) { if (c.fr[i - d]) return [c.fr[i - d], i - d >= c.full]; if (c.fr[i + d]) return [c.fr[i + d], i + d >= c.full]; } return [null, false]; };
-  const paint = ([im, full], a) => {
+  const pick = (c, t) => { let i = Math.round(t * (c.n - 1)); for (let d = 0; d < c.n; d++) { if (c.fr[i - d]) return [c.fr[i - d], i - d >= c.full, i - d]; if (c.fr[i + d]) return [c.fr[i + d], i + d >= c.full, i + d]; } return [null, false]; };
+  const paint = ([im, full, idx], a) => {
     if (!im) return; const W = cv.width, H = cv.height;
-    if (full) { const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r; ctx.globalAlpha = a; ctx.drawImage(im, mob ? W / 2 - w * .6 : (W - w) / 2, (H - h) / 2, w, h);
+    if (full) { const r = Math.max(W / im.width, H / im.height), w = im.width * r, h = im.height * r; ctx.globalAlpha = a; ctx.drawImage(im, mob ? W / 2 - w * (idx >= 104 ? .45 : .6) : (W - w) / 2, (H - h) / 2, w, h);
       ctx.globalAlpha = 1; return; }
     let r = Math.max(W / im.width, H / im.height), dx = 0;
     if (mob) { r = W * 1.15 / im.width; dx = 0; }
