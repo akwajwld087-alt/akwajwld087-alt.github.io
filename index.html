@@ -12,7 +12,7 @@
 <link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <style>
   :root{
@@ -690,6 +690,10 @@
     .rot>span:not(.on){display:none}
     .drop-outline path{stroke-dashoffset:0!important}
   }
+  /* speed: keep only motion that matters (carousel, reveals, hovers); everything that ran nonstop is now still */
+  .h-shape,.wave .w1,.wave .w2,.shine,.drop img,.ag .aq,.ag .spark,.prod.feature .media img,.prod .media.ph svg,.btn-gold::after,.fab::before{animation:none!important}
+  .ripple,#fx{display:none!important}
+  .btn-gold:hover::after{transform:translateX(-120%)}
 </style>
 </head>
 <body>
@@ -1282,7 +1286,7 @@ hsInput.addEventListener("keydown", e => { if (e.key === "Escape") { hsList.hidd
   });
 
   if (calm || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  document.querySelectorAll(".eq, .prod, .val, .m-card").forEach(c => {
+  [].forEach(c => {
     c.classList.add("tilt");
     const g = document.createElement("span"); g.className = "glare"; c.appendChild(g);
     const max = c.classList.contains("feature") ? 4 : 7;
@@ -1382,8 +1386,8 @@ const dets = [...document.querySelectorAll(".faq details")];
 dets.forEach(d => d.addEventListener("toggle", () => { if (d.open) dets.forEach(o => { if (o !== d) o.open = false; }); }));
 
 
-/* hero: rising water bubbles + gold sparkles, the two halves of the logo */
-(() => {
+/* hero: rising water bubbles + gold sparkles (switched off for speed) */
+(() => { return;
   const cv = document.getElementById("fx"), ctx = cv.getContext("2d"); if (calm) return;
   let W, H, pts = [], dpr = 1, run = true, lastW = 0;
   const mk = any => {
