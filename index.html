@@ -247,18 +247,6 @@
   .num b em{font-style:normal;font-size:.6em}
   .num small{display:block;color:#b9c6d8;font-size:16px;margin-top:10px}
 
-  /* ---------- loading screen ---------- */
-  html.pre-on,html.pre-on body{overflow:hidden}
-  #pre{position:fixed;inset:0;z-index:200;pointer-events:none}
-  #pre svg.pre-mask{position:absolute;inset:0;width:100%;height:100%}
-  .pre-in{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .45s}
-  .pre-logo{width:min(46vw,260px);aspect-ratio:1}
-  .pre-logo svg{width:100%;height:100%;overflow:visible}
-  .pre-count{position:absolute;left:clamp(20px,5vw,70px);bottom:clamp(20px,5vh,60px);font-family:Outfit,sans-serif;font-weight:800;color:#fff;font-size:clamp(64px,10vw,150px);line-height:1;direction:ltr;display:flex;align-items:flex-start}
-  .pre-count span{font-size:.35em;color:var(--gold-l);margin-top:.2em}
-  .pre-word{position:absolute;right:clamp(20px,5vw,70px);bottom:clamp(28px,6vh,74px);color:#cfdbea;font-family:Outfit,sans-serif;font-weight:600;letter-spacing:.3em;font-size:14px}
-  .pre-line{position:absolute;inset-inline:0;bottom:0;height:3px;background:var(--gold-grad);transform-origin:right;transform:scaleX(var(--pk,0))}
-  #pre.open .pre-in{opacity:0}
 
   /* ---------- shortcuts ---------- */
   .shortcuts{position:relative;z-index:5;margin-top:-80px}
@@ -705,11 +693,6 @@
 </style>
 </head>
 <body>
-<div id="pre" aria-hidden="true">
-  <svg class="pre-mask"><defs><mask id="preHole"><rect width="100%" height="100%" fill="#fff"/><path id="preDrop" d="M12 0C13.4 3 24 12.6 24 19.8C24 26.1 18.7 30 12 30C5.3 30 0 26.1 0 19.8C0 12.6 10.6 3 12 0Z" fill="#000" transform="scale(0)"/></mask></defs><rect width="100%" height="100%" fill="#0C1F3A" mask="url(#preHole)"/></svg>
-  <div class="pre-in"><div class="pre-logo" id="preLogo"></div><div class="pre-word">AQUA GOLD</div><div class="pre-count"><b id="preNum">0</b><span>%</span></div><div class="pre-line" id="preLine"></div></div>
-</div>
-<script>document.documentElement.classList.add("pre-on");</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1339,53 +1322,10 @@ document.querySelectorAll(".carbon-art").forEach(box => {
 
 /* hero load */
 const goLoaded = () => document.documentElement.classList.add("loaded");
-const PRE = document.getElementById("pre");
 const heroEl = document.querySelector("section.hero");
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { goLoaded(); o.disconnect(); } }, { threshold: .25 }).observe(heroEl);
 
 
-/* ===== loading screen: logo assembles, 0 -> 100, then the drop opens onto the site ===== */
-(() => {
-  if (!PRE) return;
-  const root = document.documentElement, end = () => { PRE.remove(); root.classList.remove("pre-on"); };
-  let seen = false; try { seen = sessionStorage.getItem("agPre") === "1"; sessionStorage.setItem("agPre", "1"); } catch (e) {}
-  if (calm) { end(); return; }
-  const src = document.querySelector(".badge-logo svg");
-  if (src) { const c = src.cloneNode(true); c.querySelector("defs")?.remove(); document.getElementById("preLogo").appendChild(c);
-    const g = c.querySelector("g[id$='Icon_v3']") || c.querySelector("g");
-    [...g.children].forEach((el, i) => {
-      const aq = el.classList.contains("aq"), sp = el.classList.contains("spark");
-      el.animate(aq ? [{ transform: "translateY(-260px)", opacity: 0 }, { transform: "none", opacity: 1 }]
-        : sp ? [{ transform: "scale(0)", opacity: 0 }, { transform: "scale(1.4)", opacity: 1, offset: .7 }, { transform: "scale(1)", opacity: 1 }]
-        : [{ transform: "translate(260px,120px)", opacity: 0 }, { transform: "none", opacity: 1 }],
-        { duration: seen ? 350 : 750, delay: (seen ? 0 : 120) + i * (seen ? 30 : 110), easing: "cubic-bezier(.2,.8,.2,1.1)", fill: "both" });
-    });
-  }
-  const num = document.getElementById("preNum"), line = document.getElementById("preLine"), drop = document.getElementById("preDrop");
-  const imgs = [...document.images].filter(i => i.loading !== "lazy");
-  const minT = seen ? 450 : 1900, maxT = 5000, t0 = performance.now();
-  let shown = 0, done = false;
-  const real = () => { const ok = imgs.filter(i => i.complete).length / Math.max(1, imgs.length); const f = document.fonts && document.fonts.status === "loaded" ? 1 : 0; return (ok * .8 + f * .2); };
-  const tick = t => {
-    const el = t - t0, byTime = Math.min(1, el / minT), target = el > maxT ? 1 : Math.min(byTime, real() < .999 ? Math.max(real(), byTime * .9) : 1);
-    shown += (target - shown) * .18; if (target >= 1 && shown > .995) shown = 1;
-    num.textContent = Math.round(shown * 100); line.style.setProperty("--pk", shown);
-    if (shown >= 1 && !done) { done = true; setTimeout(open, seen ? 80 : 260); return; }
-    requestAnimationFrame(tick);
-  };
-  const open = () => {
-    PRE.classList.add("open");
-    const W = innerWidth, H = innerHeight, big = Math.hypot(W, H) / 24 * 2.4, d = seen ? 650 : 1150, s0 = performance.now();
-    const step = t => {
-      const k = Math.min(1, (t - s0) / d), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, sc = .2 + e * big;
-      drop.setAttribute("transform", `translate(${W / 2 - 12 * sc} ${H / 2 - 17 * sc}) scale(${sc})`);
-      if (k < 1) requestAnimationFrame(step); else end();
-    };
-    requestAnimationFrame(step);
-  };
-  requestAnimationFrame(tick);
-  setTimeout(() => { if (!done) { done = true; open(); } }, maxT + 1500);
-})();
 
 /* mobile menu */
 const burger = document.getElementById("burger"), sheet = document.getElementById("sheet");
