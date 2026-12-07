@@ -511,6 +511,8 @@
   .m-card.gold::after{background:var(--gold)}
 
   /* ---------- gallery ---------- */
+  .promo{width:min(380px,100%);margin-inline:auto;border-radius:22px;overflow:hidden;box-shadow:0 24px 60px -20px rgba(16,40,74,.45);background:#10284A}
+  .promo video{display:block;width:100%;height:auto;aspect-ratio:9/16}
   .gallery-sec{background:var(--mist)}
   .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;align-items:start}
   .gallery figure{margin:0}
@@ -1014,6 +1016,19 @@
           <h3>اللمعة<span class="en">ORIGINAL</span></h3>
           <p>النجوم حوالين السبايك هي لمعة الأصلي. وده شعارنا: الأصلي من مصدره.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="video-sec" id="video">
+    <div class="wrap">
+      <div class="head" data-reveal>
+        <span class="kick"><svg viewBox="0 0 24 30"><use href="#i-drop"/></svg>فيديو</span>
+        <h2>دهبك يستاهل الأصلي</h2>
+        <p>جينشان JIN CHAN، وإيكو جولدكس، والفحم النشط، ومعدات التنقية في دقيقة.</p>
+      </div>
+      <div class="promo" data-reveal>
+        <video src="img/promo.mp4" poster="img/promo-poster.jpg" controls playsinline preload="none" width="720" height="1280" aria-label="فيديو أكوا جولد: جينشان الأصلي والفحم النشط ومعدات التنقية"></video>
       </div>
     </div>
   </section>
